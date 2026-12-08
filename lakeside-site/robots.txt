@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /examples/
+Disallow: /samples/
+Sitemap: https://lakesidesites.netlify.app/sitemap.xml
