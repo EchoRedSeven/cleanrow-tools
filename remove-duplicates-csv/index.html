@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Duplicates from CSV Online – Free &amp; Private</title>
+<meta name="description" content="Remove duplicate rows from a CSV in your browser. Dedupe contact lists by email, phone or any column, then download clean CSV. Free; no uploads.">
+<link rel="canonical" href="https://echoredseven.github.io/cleanrow-tools/remove-duplicates-csv/">
+<meta property="og:title" content="Remove Duplicates from CSV Online – Free &amp; Private">
+<meta property="og:description" content="Dedupe CSV files and contact lists by any column, right in your browser. Your file never leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://echoredseven.github.io/cleanrow-tools/remove-duplicates-csv/">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.checks label,.opt{font-weight:400;display:flex;gap:8px;align-items:center;margin:4px 0}
+.checks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.checks input,.opt input{width:auto}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.privacy{font-weight:600}
+.err{color:var(--warn)}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0}
+legend{font-weight:600;font-size:14px;padding:0 4px}
+.sr{position:absolute;left:-9999px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Remove Duplicates from CSV","url":"https://echoredseven.github.io/cleanrow-tools/remove-duplicates-csv/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Free in-browser tool to remove duplicate rows from CSV, TSV and TXT files and contact lists. Files are processed locally and never uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Cleanrow Studio"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my file uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and processed by JavaScript inside your browser tab. Nothing is sent to a server, and the data is gone when you close or reload the page."}},
+{"@type":"Question","name":"How big a file can it handle?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Files with 100,000 rows typically finish in a second or two on a modern computer. Very large files (hundreds of megabytes) depend on your device's memory; splitting them first helps."}},
+{"@type":"Question","name":"Can I use it with an Excel file?","acceptedAnswer":{"@type":"Answer","text":"Save the sheet as CSV first (File > Save As > CSV UTF-8), then load that file. The cleaned download includes a UTF-8 byte order mark so Excel opens accents and symbols correctly."}},
+{"@type":"Question","name":"Does it work with Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Google Sheets use File > Download > Comma-separated values, clean the file here, then use File > Import to bring the result back. You can also copy cells and paste them into the text box; pasted cells arrive tab-separated, which is detected automatically."}},
+{"@type":"Question","name":"Is the duplicate check case-insensitive?","acceptedAnswer":{"@type":"Answer","text":"It is when Ignore case is ticked, which is the default, so JANE@EXAMPLE.COM and jane@example.com count as the same. Untick it if capitalisation matters for your data. Trimming spaces and normalising phone numbers are separate options."}},
+{"@type":"Question","name":"Which copy of a duplicate is kept?","acceptedAnswer":{"@type":"Answer","text":"By default the first occurrence is kept and later copies are removed. Choose Keep last if your newest records are at the bottom of the file. Either way the remaining rows stay in their original order."}}
+]}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="../">Cleanrow Studio · Free Tools</a><nav><a href="../remove-duplicates-csv/">CSV Dedupe</a><a href="../chord-transposer/">Chord Transposer</a><a href="../calculators/">Calculators</a></nav></div></header>
+<main>
+<h1>Remove Duplicates from CSV</h1>
+<p class="lede">Dedupe a CSV, TSV or contact list by any columns, tidy up spacing and capitalisation, and download a clean file. Free, with no sign-up. <span class="privacy">Your file never leaves your browser</span>: everything runs on your device and nothing is uploaded.</p>
+
+<section class="card" aria-labelledby="step1">
+  <h2 id="step1" style="margin-top:0">1. Load your data</h2>
+  <div class="drop" id="drop">
+    <p style="margin:0 0 10px">Drag and drop a .csv, .tsv or .txt file here, or</p>
+    <label for="file" class="btn" style="display:inline-block;margin:0">Choose file</label>
+    <input type="file" id="file" class="sr" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values">
+    <p class="small muted" style="margin:10px 0 0">Excel file? Save it as CSV first (File &gt; Save As &gt; CSV UTF-8).</p>
+  </div>
+  <label for="paste">Or paste CSV / spreadsheet cells</label>
+  <textarea id="paste" placeholder="name,email,phone&#10;Jane Doe,jane@example.com,555-0100"></textarea>
+  <div class="row" style="margin-top:4px">
+    <div><label for="delim">Delimiter</label>
+      <select id="delim"><option value="auto">Auto-detect</option><option value=",">Comma ,</option><option value=";">Semicolon ;</option><option value="&#9;">Tab</option><option value="|">Pipe |</option></select></div>
+    <div><label for="hasHeader">First row</label>
+      <select id="hasHeader"><option value="1">Is a header row</option><option value="0">Is data</option></select></div>
+  </div>
+  <div class="actions">
+    <button type="button" id="loadPaste">Use pasted text</button>
+    <button type="button" class="secondary" id="sample">Load sample data</button>
+  </div>
+  <p id="loadMsg" class="small muted" role="status"></p>
+</section>
+
+<section class="card" id="optsCard" aria-labelledby="step2" hidden>
+  <h2 id="step2" style="margin-top:0">2. Choose how to match duplicates</h2>
+  <fieldset><legend>Compare these columns</legend>
+    <div class="checks" id="cols"></div>
+    <div class="actions" style="margin-top:6px"><button type="button" class="secondary" id="allCols">Select all</button><button type="button" class="secondary" id="noCols">Clear</button></div>
+  </fieldset>
+  <div class="row">
+    <fieldset><legend>Matching</legend>
+      <label class="opt"><input type="checkbox" id="oCase" checked> Ignore case</label>
+      <label class="opt"><input type="checkbox" id="oTrim" checked> Trim leading/trailing spaces</label>
+      <label class="opt"><input type="checkbox" id="oSpaces" checked> Collapse inner spaces</label>
+      <label class="opt"><input type="checkbox" id="oEmail" checked> Normalize emails (lowercase)</label>
+      <label class="opt"><input type="checkbox" id="oPhone" checked> Normalize phone numbers (digits only)</label>
+      <p class="small muted" style="margin:4px 0 0">Phone matching applies to columns named like phone, mobile, cell, tel or fax. Matching options only affect comparison; your data is kept as written.</p>
+    </fieldset>
+    <fieldset><legend>Keep which copy</legend>
+      <label class="opt"><input type="radio" name="keep" value="first" checked> Keep first occurrence</label>
+      <label class="opt"><input type="radio" name="keep" value="last"> Keep last occurrence</label>
+    </fieldset>
+    <fieldset><legend>Extra cleanup (changes output)</legend>
+      <label class="opt"><input type="checkbox" id="cTrim"> Trim all cells</label>
+      <label class="opt"><input type="checkbox" id="cEmpty" checked> Remove fully empty rows</label>
+      <label for="cProper" style="font-weight:400">Proper Case this column</label>
+      <select id="cProper"><option value="-1">(none)</option></select>
+      <label class="opt"><input type="checkbox" id="cInject" checked> Protect against formula injection</label>
+    </fieldset>
+  </div>
+  <div class="actions"><button type="button" id="run">Remove duplicates</button></div>
+</section>
+
+<section class="card" id="resCard" aria-labelledby="step3" hidden>
+  <h2 id="step3" style="margin-top:0">3. Results</h2>
+  <div class="row" aria-live="polite" id="stats">
+    <div><div class="stat" id="sIn">0</div><div class="muted small">rows in</div></div>
+    <div><div class="stat" id="sDup">0</div><div class="muted small">duplicates removed</div></div>
+    <div><div class="stat" id="sEmpty">0</div><div class="muted small">empty rows removed</div></div>
+    <div><div class="stat" id="sOut">0</div><div class="muted small">rows out</div></div>
+  </div>
+  <div class="actions">
+    <button type="button" id="dlClean">Download cleaned CSV</button>
+    <button type="button" class="secondary" id="dlRemoved">Download removed rows</button>
+  </div>
+  <h3>Preview <span class="small muted" id="prevNote"></span></h3>
+  <div class="tablewrap" id="preview" tabindex="0" aria-label="Preview of cleaned rows"></div>
+  <p><label class="opt"><input type="checkbox" id="showRemoved"> Show the removed duplicates</label></p>
+  <div id="removedWrap" hidden>
+    <div class="tablewrap" id="removed" tabindex="0" aria-label="Removed duplicate rows"></div>
+  </div>
+</section>
+
+<aside class="promo" aria-label="From Cleanrow Studio">
+  <h3>Cleaning up more than one list?</h3>
+  <p>Need a full year-end cleanup? Our <a href="https://cleanrowstudio.gumroad.com/l/side-hustle-bookkeeping">Side Hustle Bookkeeping template ($9)</a> and <a href="https://cleanrowstudio.gumroad.com/l/zero-based-budget">Zero-Based Budget Planner ($7)</a> are ready-made Excel/Google Sheets workbooks.</p>
+<!-- FIVERR_LINE (enable when gigs are live)   <p class="small">Prefer to hand it off? Custom data cleanup is available from Cleanrow Studio on <a href="https://www.fiverr.com/cleanrowstudio">Fiverr</a>.</p> -->
+</aside>
+
+<section>
+<h2>How to remove duplicates from a CSV</h2>
+<ol>
+  <li><strong>Load the file.</strong> Drop a CSV, TSV or TXT file onto the box, pick it with the file chooser, or paste cells straight from a spreadsheet. The delimiter (comma, semicolon, tab or pipe) is detected for you.</li>
+  <li><strong>Pick the columns that define a duplicate.</strong> Leave every column ticked to remove only exact repeat rows. For a contact list, ticking just the email column usually works best, because the same person often appears with different spellings of their name.</li>
+  <li><strong>Set the matching rules.</strong> Ignoring case, trimming spaces and normalising emails and phone numbers catches near-duplicates such as <code>Jane@Example.com </code> and <code>jane@example.com</code>, or <code>(555) 010-0100</code> and <code>555.010.0100</code>.</li>
+  <li><strong>Choose which copy to keep.</strong> Keep the first occurrence, or the last one if newer records were appended at the bottom.</li>
+  <li><strong>Check the preview, then download.</strong> Review the counts and the removed rows, then download the cleaned CSV. It opens directly in Excel, Google Sheets, Numbers or your email tool's importer.</li>
+</ol>
+
+<h2>Tips for cleaner contact lists</h2>
+<ul>
+  <li><strong>Dedupe on one reliable identifier.</strong> Email address is usually the most stable key. Names vary (“Jon” vs “Jonathan”), and people share phone numbers at offices and households.</li>
+  <li><strong>Keep the original.</strong> Save your untouched export before cleaning so you can always go back.</li>
+  <li><strong>Look at what was removed.</strong> The removed-rows table and download let you check that nothing important went missing, such as a second address only one copy had.</li>
+  <li><strong>Clean before you import.</strong> Most email platforms and CRMs charge by contact count, so removing duplicates first can lower costs and stops people receiving the same message twice.</li>
+  <li><strong>Leave formula protection on</strong> when the file came from a web form. Cells beginning with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> can run as formulas in a spreadsheet; the tool prefixes them with an apostrophe. Turn it off if you have negative numbers you need to keep as numbers.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+  <details><summary>Is my file uploaded anywhere?</summary><p>No. The file is read and processed by JavaScript inside your browser tab. Nothing is sent to a server, and the data is gone when you close or reload the page.</p></details>
+  <details><summary>How big a file can it handle?</summary><p>There is no fixed limit. Files with 100,000 rows typically finish in a second or two on a modern computer. Very large files (hundreds of megabytes) depend on your device's memory; splitting them first helps.</p></details>
+  <details><summary>Can I use it with an Excel file?</summary><p>Save the sheet as CSV first (File &gt; Save As &gt; CSV UTF-8), then load that file. The cleaned download includes a UTF-8 byte order mark so Excel opens accents and symbols correctly.</p></details>
+  <details><summary>Does it work with Google Sheets?</summary><p>Yes. In Google Sheets use File &gt; Download &gt; Comma-separated values, clean the file here, then use File &gt; Import to bring the result back. You can also copy cells and paste them into the text box; pasted cells arrive tab-separated, which is detected automatically.</p></details>
+  <details><summary>Is the duplicate check case-insensitive?</summary><p>It is when Ignore case is ticked, which is the default, so JANE@EXAMPLE.COM and jane@example.com count as the same. Untick it if capitalisation matters for your data. Trimming spaces and normalising phone numbers are separate options.</p></details>
+  <details><summary>Which copy of a duplicate is kept?</summary><p>By default the first occurrence is kept and later copies are removed. Choose Keep last if your newest records are at the bottom of the file. Either way the remaining rows stay in their original order.</p></details>
+</div>
+<p class="small muted">Keeping books for a side business? The <a href="https://cleanrowstudio.gumroad.com/l/side-hustle-bookkeeping">Side Hustle Bookkeeping template</a> is a ready-made spreadsheet for it.</p>
+</section>
+</main>
+<footer class="site"><div class="in">Free tools by Cleanrow Studio. Everything runs in your browser; nothing you enter is uploaded. <a href="https://cleanrowstudio.gumroad.com">Templates &amp; tools store</a> · <a href="../about/">About &amp; privacy</a></div></footer>
+
+<script>
+/* CORE-START */
+function detectDelimiter(text) {
+  var cands = [',', ';', '\t', '|'], counts = [0, 0, 0, 0];
+  var inQ = false, lines = 0, n = Math.min(text.length, 65536);
+  for (var i = 0; i < n && lines < 20; i++) {
+    var c = text[i];
+    if (c === '"') inQ = !inQ;
+    else if (!inQ) {
+      if (c === '\n') lines++;
+      else { var k = cands.indexOf(c); if (k >= 0) counts[k]++; }
+    }
+  }
+  var best = 0;
+  for (var j = 1; j < 4; j++) if (counts[j] > counts[best]) best = j;
+  return counts[best] ? cands[best] : ',';
+}
+
+function parseCSV(text, delim) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  if (!delim || delim === 'auto') delim = detectDelimiter(text);
+  var rows = [], row = [], i = 0, n = text.length, start, c;
+  while (i < n) {
+    if (text.charCodeAt(i) === 34) { // quoted field
+      var s = '', j = i + 1;
+      while (true) {
+        var q = text.indexOf('"', j);
+        if (q < 0) { s += text.slice(j); i = n; break; }
+        s += text.slice(j, q);
+        if (text.charCodeAt(q + 1) === 34) { s += '"'; j = q + 2; }
+        else { i = q + 1; break; }
+      }
+      // tolerate junk between closing quote and delimiter
+      while (i < n && (c = text[i]) !== delim && c !== '\n' && c !== '\r') { s += c; i++; }
+      row.push(s);
+    } else {
+      start = i;
+      while (i < n && (c = text[i]) !== delim && c !== '\n' && c !== '\r') i++;
+      row.push(text.slice(start, i));
+    }
+    if (i >= n) break;
+    c = text[i];
+    if (c === delim) { i++; if (i >= n) row.push(''); continue; }
+    // newline
+    if (c === '\r' && text[i + 1] === '\n') i += 2; else i++;
+    rows.push(row); row = [];
+  }
+  if (row.length) rows.push(row);
+  return { rows: rows, delimiter: delim };
+}
+
+function properCase(s) {
+  return s.toLowerCase().replace(/(^|[\s\-'’(\/])([a-zà-þ])/g, function (m, p, ch) { return p + ch.toUpperCase(); });
+}
+
+var PHONE_RE = /phone|mobile|cell|tel|fax/i;
+
+function dedupe(header, data, cols, o) {
+  // o: {ignoreCase, trim, collapse, email, phone, keep:'first'|'last', trimAll, removeEmpty, properCol}
+  var width = header.length, i, r, k;
+  var phoneCol = header.map(function (h) { return o.phone && PHONE_RE.test(String(h)); });
+  var removedEmpty = 0, rows = [];
+  for (i = 0; i < data.length; i++) {
+    r = data[i];
+    if (o.trimAll || o.properCol >= 0) {
+      r = r.slice();
+      if (o.trimAll) for (k = 0; k < r.length; k++) r[k] = r[k].trim();
+      if (o.properCol >= 0 && r[o.properCol] != null) r[o.properCol] = properCase(r[o.properCol]);
+    }
+    if (o.removeEmpty) {
+      var empty = true;
+      for (k = 0; k < r.length; k++) if (r[k].trim() !== '') { empty = false; break; }
+      if (empty) { removedEmpty++; continue; }
+    }
+    rows.push(r);
+  }
+  var keys = new Array(rows.length);
+  for (i = 0; i < rows.length; i++) {
+    r = rows[i];
+    var parts = [];
+    for (var c = 0; c < cols.length; c++) {
+      var ci = cols[c], v = r[ci] == null ? '' : r[ci];
+      if (o.trim) v = v.trim();
+      if (o.collapse) v = v.replace(/\s+/g, ' ');
+      if (phoneCol[ci]) { var d = v.replace(/\D+/g, ''); if (d) v = d; }
+      else if (o.email && v.indexOf('@') > 0 && /^\s*\S+@\S+\s*$/.test(v)) v = v.trim().toLowerCase();
+      if (o.ignoreCase) v = v.toLowerCase();
+      parts.push(v);
+    }
+    keys[i] = parts.join('\u0001');
+  }
+  var kept = [], removed = [], winner;
+  if (o.keep === 'last') {
+    winner = new Map();
+    for (i = 0; i < rows.length; i++) winner.set(keys[i], i);
+    for (i = 0; i < rows.length; i++) (winner.get(keys[i]) === i ? kept : removed).push(rows[i]);
+  } else {
+    winner = new Set();
+    for (i = 0; i < rows.length; i++) {
+      if (winner.has(keys[i])) removed.push(rows[i]); else { winner.add(keys[i]); kept.push(rows[i]); }
+    }
+  }
+  return { kept: kept, removed: removed, removedEmpty: removedEmpty, rowsIn: data.length };
+}
+
+function toCSV(header, rows, protect) {
+  function cell(v) {
+    v = v == null ? '' : String(v);
+    if (protect && /^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    if (/[",\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+  var out = [];
+  if (header) out.push(header.map(cell).join(','));
+  for (var i = 0; i < rows.length; i++) out.push(rows[i].map(cell).join(','));
+  return '﻿' + out.join('\r\n') + '\r\n';
+}
+/* CORE-END */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { header: null, data: null, hasHeader: true, result: null, name: 'data' };
+
+  var SAMPLE = 'First Name,Last Name,Email,Phone,City\n' +
+    'Jane,Doe,jane.doe@example.com,(555) 010-0101,Springfield\n' +
+    'John,Smith,john.smith@example.com,555-010-0102,Riverton\n' +
+    'jane,doe,Jane.Doe@Example.com ,555.010.0101,Springfield\n' +
+    'Alex,Rivera,alex.rivera@example.com,555 010 0103,"Lakeside, North"\n' +
+    'Priya,Patel,priya.patel@example.com,555-010-0104,Hill Valley\n' +
+    'John,Smith,john.smith@example.com,555-010-0102,Riverton\n' +
+    'Sam,Lee,sam.lee@example.com,555-010-0105,Fairview\n' +
+    ',,,,\n' +
+    'ALEX,RIVERA,ALEX.RIVERA@EXAMPLE.COM,(555) 010-0103,"Lakeside, North"\n' +
+    'Maria,Garcia,maria.garcia@example.com,555-010-0106,Oakdale\n' +
+    'Chris,Taylor,chris.taylor@example.com,555-010-0107,Brookfield\n' +
+    'Priya,Patel,priya.patel@example.com,5550100104,Hill Valley\n' +
+    'Maria ,Garcia,maria.garcia@example.com,555-010-0106,Oakdale\n' +
+    'Pat,Morgan,pat.morgan@example.com,555-010-0108,"Note: ""VIP"""\n' +
+    'Sam,Lee,sam.lee@example.com,555-010-0105,Fairview\n';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function load(text, name) {
+    var t0 = performance.now();
+    var parsed = parseCSV(text, $('delim').value);
+    var rows = parsed.rows;
+    // drop trailing totally-empty single-cell lines
+    while (rows.length && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') rows.pop();
+    if (!rows.length) { msg('No rows found. Check the file or pasted text.', true); return; }
+    var width = 0, i;
+    for (i = 0; i < rows.length; i++) if (rows[i].length > width) width = rows[i].length;
+    for (i = 0; i < rows.length; i++) while (rows[i].length < width) rows[i].push('');
+    state.hasHeader = $('hasHeader').value === '1';
+    if (state.hasHeader) { state.header = rows[0].map(function (h, k) { return h.trim() || 'Column ' + (k + 1); }); state.data = rows.slice(1); }
+    else { state.header = rows[0].map(function (h, k) { return 'Column ' + (k + 1); }); state.data = rows; }
+    state.name = (name || 'data').replace(/\.[^.]+$/, '');
+    var dn = { ',': 'comma', ';': 'semicolon', '\t': 'tab', '|': 'pipe' }[parsed.delimiter];
+    msg('Loaded ' + state.data.length.toLocaleString() + ' rows × ' + width + ' columns (' + dn + '-separated) in ' + Math.round(performance.now() - t0) + ' ms. Nothing was uploaded.');
+    buildColumns();
+    $('optsCard').hidden = false; $('resCard').hidden = true;
+  }
+
+  function msg(t, err) { var m = $('loadMsg'); m.textContent = t; m.className = 'small ' + (err ? 'err' : 'muted'); }
+
+  function buildColumns() {
+    var box = $('cols'), sel = $('cProper'), html = '', opts = '<option value="-1">(none)</option>';
+    state.header.forEach(function (h, k) {
+      html += '<label><input type="checkbox" value="' + k + '" checked> ' + esc(h) + '</label>';
+      opts += '<option value="' + k + '">' + esc(h) + '</option>';
+    });
+    box.innerHTML = html; sel.innerHTML = opts;
+  }
+
+  function table(header, rows, limit) {
+    var n = Math.min(rows.length, limit), parts = ['<table><thead><tr>'];
+    header.forEach(function (h) { parts.push('<th scope="col">' + esc(h) + '</th>'); });
+    parts.push('</tr></thead><tbody>');
+    for (var i = 0; i < n; i++) parts.push('<tr><td>' + rows[i].map(esc).join('</td><td>') + '</td></tr>');
+    parts.push('</tbody></table>');
+    if (!n) return '<p class="muted small" style="padding:8px">No rows.</p>';
+    return parts.join('');
+  }
+
+  function run() {
+    if (!state.data) return;
+    var cols = Array.prototype.map.call(document.querySelectorAll('#cols input:checked'), function (x) { return +x.value; });
+    if (!cols.length) { alert('Select at least one column to compare.'); return; }
+    var btn = $('run'); btn.disabled = true; btn.textContent = 'Working…';
+    setTimeout(function () {
+      var o = {
+        ignoreCase: $('oCase').checked, trim: $('oTrim').checked, collapse: $('oSpaces').checked,
+        email: $('oEmail').checked, phone: $('oPhone').checked,
+        keep: document.querySelector('input[name=keep]:checked').value,
+        trimAll: $('cTrim').checked, removeEmpty: $('cEmpty').checked, properCol: +$('cProper').value
+      };
+      var res = dedupe(state.header, state.data, cols, o);
+      state.result = res;
+      $('sIn').textContent = res.rowsIn.toLocaleString();
+      $('sDup').textContent = res.removed.length.toLocaleString();
+      $('sEmpty').textContent = res.removedEmpty.toLocaleString();
+      $('sOut').textContent = res.kept.length.toLocaleString();
+      $('preview').innerHTML = table(state.header, res.kept, 100);
+      $('prevNote').textContent = res.kept.length > 100 ? '(first 100 of ' + res.kept.length.toLocaleString() + ' rows)' : '';
+      $('removed').innerHTML = table(state.header, res.removed, 100);
+      $('dlRemoved').disabled = !res.removed.length;
+      $('resCard').hidden = false;
+      btn.disabled = false; btn.textContent = 'Remove duplicates';
+      $('resCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 20);
+  }
+
+  function download(rows, suffix) {
+    var csv = toCSV(state.hasHeader ? state.header : null, rows, $('cInject').checked);
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = state.name + suffix + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  function readFile(f) {
+    if (!f) return;
+    if (/\.(xlsx?|ods|numbers)$/i.test(f.name)) { msg('That looks like a spreadsheet file. Save it as CSV first (File > Save As > CSV UTF-8), then load the CSV.', true); return; }
+    msg('Reading ' + f.name + '…');
+    var r = new FileReader();
+    r.onload = function () { load(r.result, f.name); };
+    r.onerror = function () { msg('Could not read that file.', true); };
+    r.readAsText(f, 'utf-8');
+  }
+
+  $('file').addEventListener('change', function (e) { readFile(e.target.files[0]); e.target.value = ''; });
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { readFile(e.dataTransfer.files[0]); });
+  $('loadPaste').addEventListener('click', function () {
+    var t = $('paste').value;
+    if (!t.trim()) { msg('Paste some CSV or spreadsheet cells first.', true); return; }
+    load(t, 'pasted');
+  });
+  $('sample').addEventListener('click', function () { $('paste').value = SAMPLE; $('delim').value = 'auto'; $('hasHeader').value = '1'; load(SAMPLE, 'sample-contacts'); });
+  $('allCols').addEventListener('click', function () { document.querySelectorAll('#cols input').forEach(function (x) { x.checked = true; }); });
+  $('noCols').addEventListener('click', function () { document.querySelectorAll('#cols input').forEach(function (x) { x.checked = false; }); });
+  $('run').addEventListener('click', run);
+  $('dlClean').addEventListener('click', function () { if (state.result) download(state.result.kept, '-deduped'); });
+  $('dlRemoved').addEventListener('click', function () { if (state.result) download(state.result.removed, '-removed-duplicates'); });
+  $('showRemoved').addEventListener('change', function (e) { $('removedWrap').hidden = !e.target.checked; });
+  $('file').addEventListener('focus', function () { drop.classList.add('over'); });
+  $('file').addEventListener('blur', function () { drop.classList.remove('over'); });
+})();
+</script>
+</body>
+</html>

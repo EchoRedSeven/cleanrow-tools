@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://echoredseven.github.io/cleanrow-tools/sitemap.xml

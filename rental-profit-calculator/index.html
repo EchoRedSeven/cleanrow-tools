@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-Term Rental Profit Calculator | Airbnb Host Income</title>
+<meta name="description" content="Free short-term and vacation rental calculator. Estimate monthly and annual revenue, fees, costs, net profit, break-even occupancy, ADR and RevPAR.">
+<link rel="canonical" href="https://echoredseven.github.io/cleanrow-tools/rental-profit-calculator/">
+<meta property="og:title" content="Short-Term Rental Profit Calculator | Airbnb Host Income">
+<meta property="og:description" content="Free short-term and vacation rental calculator. Estimate monthly and annual revenue, fees, costs, net profit, break-even occupancy, ADR and RevPAR.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://echoredseven.github.io/cleanrow-tools/rental-profit-calculator/">
+<meta property="og:site_name" content="Cleanrow Studio Free Tools">
+<link rel="stylesheet" href="../styles.css">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Short-Term Rental Profit Calculator",
+   "url": "https://echoredseven.github.io/cleanrow-tools/rental-profit-calculator/",
+   "description": "Free short-term and vacation rental calculator. Estimate monthly and annual revenue, fees, costs, net profit, break-even occupancy, ADR and RevPAR.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any (web browser)",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Cleanrow Studio"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I estimate short-term rental income?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiply your nightly rate by the nights you expect to book (nights available × occupancy), then add cleaning fees for each stay. That is gross revenue. Subtract platform fees, cleaning costs and fixed monthly costs to get net profit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What occupancy rate should I assume?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use local data where you can: comparable listings' calendars, your own booking history or a market report. Occupancy swings with season, so test a low, typical and high case. The break-even figure shows the minimum you need just to cover costs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between ADR and RevPAR?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ADR is the average rate earned per booked night. RevPAR is room revenue divided by all available nights, booked or not, so it combines rate and occupancy. Raising prices can raise ADR while lowering RevPAR if occupancy falls more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this include taxes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Lodging or occupancy taxes are generally charged to guests and passed on to tax authorities, and income tax depends on your situation. Neither is included in net. Ask a tax professional about what applies to your property."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why include cleaning costs if guests pay a cleaning fee?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The fee you charge and the cost you pay are often different, and both scale with the number of stays. Shorter average stays mean more turnovers, more fee revenue and more cleaning costs, so the calculator tracks both separately."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="../">Cleanrow Studio · Free Tools</a><nav><a href="../remove-duplicates-csv/">CSV Dedupe</a><a href="../chord-transposer/">Chord Transposer</a><a href="../calculators/">Calculators</a></nav></div></header>
+<main>
+<h1>Short-Term Rental Profit Calculator</h1>
+<p class="lede">Estimate what a vacation rental or Airbnb-style listing earns after fees, cleaning and fixed costs, and the occupancy you need to break even. Works for any listing site or direct bookings.</p>
+
+<section class="card" aria-labelledby="in-h">
+<h2 id="in-h" style="margin-top:0">Revenue inputs</h2>
+<div class="row">
+<div><label for="rate">Nightly rate ($)</label><input id="rate" type="number" min="0" step="any" value="150"></div>
+<div><label for="occ">Occupancy (%)</label><input id="occ" type="number" min="0" max="100" step="any" value="65"></div>
+<div><label for="nights">Nights available per month</label><input id="nights" type="number" min="0" step="any" value="30.4"></div>
+<div><label for="stay">Average stay length (nights)</label><input id="stay" type="number" min="0.1" step="any" value="3"></div>
+<div><label for="cleanFee">Cleaning fee charged per stay ($)</label><input id="cleanFee" type="number" min="0" step="any" value="85"></div>
+<div><label for="hostFee">Platform host fee (%, example)</label><input id="hostFee" type="number" min="0" max="100" step="any" value="3"></div>
+</div>
+<h2 style="font-size:1.1rem">Costs</h2>
+<div class="row">
+<div><label for="cleanCost">Cleaning cost per turnover ($)</label><input id="cleanCost" type="number" min="0" step="any" value="70"></div>
+<div><label for="mort">Mortgage or rent ($/month)</label><input id="mort" class="fixed" type="number" min="0" step="any" value="1600"></div>
+<div><label for="util">Utilities ($/month)</label><input id="util" class="fixed" type="number" min="0" step="any" value="180"></div>
+<div><label for="net">Internet ($/month)</label><input id="net" class="fixed" type="number" min="0" step="any" value="60"></div>
+<div><label for="ins">Insurance ($/month)</label><input id="ins" class="fixed" type="number" min="0" step="any" value="90"></div>
+<div><label for="sup">Supplies (toiletries, linens) ($/month)</label><input id="sup" class="fixed" type="number" min="0" step="any" value="80"></div>
+<div><label for="oth">Other (software, repairs, HOA) ($/month)</label><input id="oth" class="fixed" type="number" min="0" step="any" value="50"></div>
+</div>
+<p class="small muted">Default values are examples only. Host fees differ between listing sites, fee plans and regions; enter the rate from your own account. Lodging or occupancy taxes are usually collected from guests and remitted, so they are left out here. If you pay any of them yourself, add them under "Other".</p>
+</section>
+<section class="card" aria-labelledby="out-h">
+<h2 id="out-h" style="margin-top:0">Results</h2>
+<div id="out" aria-live="polite"></div>
+<p style="margin-bottom:0"><button type="button" id="copy">Copy results</button></p>
+</section>
+<p class="small muted">Educational estimate, not financial or tax advice. Real results vary with seasonality, pricing, local rules and taxes.</p>
+
+<section class="promo" aria-labelledby="promo-h">
+<h3 id="promo-h">Run your rental from a real ledger</h3>
+<p>Rental Host Tracker ($12) — bookings, expenses, occupancy and profit dashboard for Excel &amp; Google Sheets.</p>
+<a class="btn" href="https://cleanrowstudio.gumroad.com/l/rental-host-tracker">Get the Rental Host Tracker</a>
+</section>
+
+<h2>How it's calculated</h2>
+<ul>
+<li><strong>Booked nights</strong> = nights available × occupancy %. <strong>Stays</strong> (turnovers) = booked nights ÷ average stay length.</li>
+<li><strong>Gross revenue</strong> = nightly rate × booked nights + cleaning fee × stays.</li>
+<li><strong>Host fees</strong> = gross revenue × host fee %. (Some fee plans charge the guest instead, or treat cleaning fees differently; adjust the percentage to match.)</li>
+<li><strong>Operating costs</strong> = cleaning cost × stays + monthly fixed costs.</li>
+<li><strong>Net</strong> = gross − host fees − operating costs. Annual figures are monthly × 12.</li>
+<li><strong>ADR</strong> (average daily rate) = room revenue ÷ booked nights. <strong>RevPAR</strong> (revenue per available night) = room revenue ÷ nights available, which equals ADR × occupancy.</li>
+<li><strong>Break-even occupancy</strong> = fixed costs ÷ (contribution per booked night × nights available), where contribution per night = (rate + cleaning fee ÷ stay) × (1 − fee %) − cleaning cost ÷ stay.</li>
+</ul>
+
+<h2>Worked example</h2>
+<p>A unit at $150 a night with 65% occupancy books 30.4 × 0.65 = 19.76 nights a month, or $2,964 in room revenue. With 3-night stays that is 6.59 turnovers, adding $559.87 in cleaning fees, for $3,523.87 gross. A 3% host fee is $105.72, cleaning costs $461.07, and fixed costs total $2,060. Net is about <strong>$897 a month</strong> or <strong>$10,765 a year</strong>. Each booked night contributes about $149.65, so break-even is 13.8 nights, about <strong>45.3% occupancy</strong>.</p>
+
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2><details><summary>How do I estimate short-term rental income?</summary><p>Multiply your nightly rate by the nights you expect to book (nights available × occupancy), then add cleaning fees for each stay. That is gross revenue. Subtract platform fees, cleaning costs and fixed monthly costs to get net profit.</p></details>
+<details><summary>What occupancy rate should I assume?</summary><p>Use local data where you can: comparable listings' calendars, your own booking history or a market report. Occupancy swings with season, so test a low, typical and high case. The break-even figure shows the minimum you need just to cover costs.</p></details>
+<details><summary>What is the difference between ADR and RevPAR?</summary><p>ADR is the average rate earned per booked night. RevPAR is room revenue divided by all available nights, booked or not, so it combines rate and occupancy. Raising prices can raise ADR while lowering RevPAR if occupancy falls more.</p></details>
+<details><summary>Does this include taxes?</summary><p>No. Lodging or occupancy taxes are generally charged to guests and passed on to tax authorities, and income tax depends on your situation. Neither is included in net. Ask a tax professional about what applies to your property.</p></details>
+<details><summary>Why include cleaning costs if guests pay a cleaning fee?</summary><p>The fee you charge and the cost you pay are often different, and both scale with the number of stays. Shorter average stays mean more turnovers, more fee revenue and more cleaning costs, so the calculator tracks both separately.</p></details></section>
+
+<p class="small muted" style="margin-top:28px"><strong>More free calculators:</strong> <a href="../pto-accrual-calculator/">PTO Accrual Calculator</a> · <a href="../budget-calculator/">Budget Calculator (50/30/20 &amp; Zero-Based)</a> · <a href="../calculators/">All calculators</a></p>
+</main>
+<footer class="site"><div class="in">Free tools by Cleanrow Studio. Everything runs in your browser; nothing you enter is uploaded. <a href="https://cleanrowstudio.gumroad.com">Templates &amp; tools store</a> · <a href="../about/">About &amp; privacy</a></div></footer>
+<script>
+function copyText(t,btn){var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1500)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb()})}else fb();function fb(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}}
+var USD=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});function usd(n){return isFinite(n)?USD.format(n):'—'}
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0}
+function fmt(n,d){return isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d==null?2:d}):'—'}
+// CALC:BEGIN
+function rental(i){
+ // i: rate, occ (0-100), nights (available per month), cleanFee, stay, hostFee (%), cleanCost, fixed (monthly total)
+ var booked=i.nights*i.occ/100,stays=i.stay>0?booked/i.stay:0;
+ var room=i.rate*booked,cleanRev=i.cleanFee*stays,gross=room+cleanRev;
+ var fees=gross*i.hostFee/100,cleaning=i.cleanCost*stays,op=cleaning+i.fixed,net=gross-fees-op;
+ var perNight=(i.rate+(i.stay>0?i.cleanFee/i.stay:0))*(1-i.hostFee/100)-(i.stay>0?i.cleanCost/i.stay:0);
+ var beNights=perNight>0?i.fixed/perNight:Infinity,beOcc=i.nights>0?beNights/i.nights*100:Infinity;
+ return {booked:booked,stays:stays,room:room,cleanRev:cleanRev,gross:gross,fees:fees,cleaning:cleaning,fixed:i.fixed,op:op,net:net,
+  annual:{gross:gross*12,fees:fees*12,op:op*12,net:net*12},
+  adr:i.rate,adrAll:booked>0?gross/booked:0,revpar:i.nights>0?room/i.nights:0,
+  perNight:perNight,beNights:beNights,beOcc:beOcc,margin:gross>0?net/gross*100:0};}
+// CALC:END
+var $=function(i){return document.getElementById(i)};var txt='';
+function inputs(){var f=0;document.querySelectorAll('.fixed').forEach(function(el){var v=parseFloat(el.value);if(isFinite(v))f+=v});return {rate:num('rate'),occ:num('occ'),nights:num('nights'),cleanFee:num('cleanFee'),stay:num('stay'),hostFee:num('hostFee'),cleanCost:num('cleanCost'),fixed:f}}
+function stat(l,v){return '<div><div class="small muted">'+l+'</div><div class="stat">'+v+'</div></div>'}
+function calc(){var i=inputs(),r=rental(i);
+ var be=isFinite(r.beOcc)?(r.beOcc>100?'Over 100% (not reachable)':fmt(r.beOcc,1)+'%'):'Not reachable';
+ var rows=[['Gross revenue',r.gross,r.annual.gross],['  Room revenue',r.room,r.room*12],['  Cleaning fees collected',r.cleanRev,r.cleanRev*12],['Host fees',-r.fees,-r.annual.fees],['Cleaning costs',-r.cleaning,-r.cleaning*12],['Fixed costs',-r.fixed,-r.fixed*12],['Operating costs (cleaning + fixed)',-r.op,-r.annual.op],['Net profit',r.net,r.annual.net]];
+ $('out').innerHTML='<div class="row">'+stat('Net per month',usd(r.net))+stat('Net per year',usd(r.annual.net))+stat('Break-even occupancy',be)+'</div>'+
+ '<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th scope="col">Line</th><th scope="col">Monthly</th><th scope="col">Annual</th></tr></thead><tbody>'+rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+usd(x[1])+'</td><td>'+usd(x[2])+'</td></tr>'}).join('')+'</tbody></table></div>'+
+ '<p class="small">Booked nights/month: <strong>'+fmt(r.booked,2)+'</strong> · Stays: <strong>'+fmt(r.stays,2)+'</strong> · ADR: <strong>'+usd(r.adr)+'</strong> (incl. cleaning fees '+usd(r.adrAll)+') · RevPAR: <strong>'+usd(r.revpar)+'</strong> · Margin: <strong>'+fmt(r.margin,1)+'%</strong></p>';
+ txt=['Short-term rental profit estimate','Nightly rate '+usd(i.rate)+', occupancy '+fmt(i.occ,1)+'%, avg stay '+fmt(i.stay)+' nights','Booked nights/month: '+fmt(r.booked,2)+'; stays: '+fmt(r.stays,2)].concat(rows.map(function(x){return x[0].trim()+': '+usd(x[1])+'/mo, '+usd(x[2])+'/yr'})).concat(['ADR: '+usd(r.adr)+'; RevPAR: '+usd(r.revpar),'Break-even occupancy: '+be]).join('\n');}
+document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',calc)});
+$('copy').addEventListener('click',function(){copyText(txt,this)});
+calc();
+</script>
+</body>
+</html>

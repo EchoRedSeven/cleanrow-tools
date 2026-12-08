@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTO Accrual Calculator: Hours Per Pay Period &amp; Per Hour</title>
+<meta name="description" content="Free PTO accrual calculator. Convert annual PTO to hours per pay period or per hour worked, and project your balance with caps and carryover.">
+<link rel="canonical" href="https://echoredseven.github.io/cleanrow-tools/pto-accrual-calculator/">
+<meta property="og:title" content="PTO Accrual Calculator: Hours Per Pay Period &amp; Per Hour">
+<meta property="og:description" content="Free PTO accrual calculator. Convert annual PTO to hours per pay period or per hour worked, and project your balance with caps and carryover.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://echoredseven.github.io/cleanrow-tools/pto-accrual-calculator/">
+<meta property="og:site_name" content="Cleanrow Studio Free Tools">
+<link rel="stylesheet" href="../styles.css">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "PTO Accrual Calculator",
+   "url": "https://echoredseven.github.io/cleanrow-tools/pto-accrual-calculator/",
+   "description": "Free PTO accrual calculator. Convert annual PTO to hours per pay period or per hour worked, and project your balance with caps and carryover.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any (web browser)",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Cleanrow Studio"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How much PTO do I get per pay period?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide your annual PTO hours by the number of pay periods in a year. With 80 hours a year, that is 3.08 hours biweekly, 1.54 hours weekly, 3.33 hours semimonthly or 6.67 hours monthly. For 120 hours a year paid biweekly, it is 4.62 hours per paycheck."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I calculate PTO hours per hour worked?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide annual PTO hours by the hours worked in a year. With 2,080 hours (40 hours × 52 weeks), 80 hours of PTO is 0.0385 hours per hour worked, 120 hours is 0.0577, and 160 hours is 0.0769. Multiply the rate by hours worked to see what you have earned."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my pay stub show a slightly different number?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Payroll systems often round the per-period rate (for example to 3.08 or 3.0769 hours), may accrue only on hours actually worked rather than scheduled hours, and may exclude overtime or unpaid leave. Small differences add up over a year, so use your pay stub as the source of truth."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a PTO cap or maximum balance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some employers stop accrual once your balance reaches a set maximum, often a multiple of the annual amount. You start earning again after you use some time. Set the cap field to see how much accrual you would miss if you stay at the maximum."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to unused PTO at the end of the year?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the employer's policy and where you work. Some policies let all unused time roll over, some allow a limited carryover, and some require that time be used or paid out. Rules on forfeiting or paying out accrued time differ by state, so check your policy and local rules."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should part-time employees use 2,080 hours?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Use the hours actually expected in a year, for example 20 hours × 52 weeks = 1,040 hours. Part-time accrual is usually stated as a per-hour-worked rate, so section 2 of the calculator is often the most useful for hourly and part-time staff."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="../">Cleanrow Studio · Free Tools</a><nav><a href="../remove-duplicates-csv/">CSV Dedupe</a><a href="../chord-transposer/">Chord Transposer</a><a href="../calculators/">Calculators</a></nav></div></header>
+<main>
+<h1>PTO Accrual Calculator</h1>
+<p class="lede">Find out how much paid time off you earn each paycheck or each hour worked, and what your balance will be on a future date. Results update as you type.</p>
+
+<section class="card" aria-labelledby="s1">
+<h2 id="s1" style="margin-top:0">1. Annual PTO → per pay period and per hour worked</h2>
+<div class="row">
+<div><label for="amt">Annual PTO</label><input id="amt" type="number" min="0" step="any" value="80" inputmode="decimal"></div>
+<div><label for="unit">Unit</label><select id="unit"><option value="hours">Hours per year</option><option value="days">Days per year</option></select></div>
+<div><label for="hpd">Hours per PTO day</label><input id="hpd" type="number" min="0" step="any" value="8"></div>
+<div><label for="freq">Pay frequency</label><select id="freq"><option value="weekly">Weekly (52)</option><option value="biweekly" selected>Biweekly (26)</option><option value="semimonthly">Semimonthly (24)</option><option value="monthly">Monthly (12)</option></select></div>
+<div><label for="hpy">Hours worked per year</label><input id="hpy" type="number" min="1" step="any" value="2080"></div>
+</div>
+<div id="r1" aria-live="polite" style="margin-top:14px"></div>
+</section>
+<section class="card" aria-labelledby="s2">
+<h2 id="s2" style="margin-top:0">2. Per-hour-worked rate × hours → PTO accrued</h2>
+<div class="row">
+<div><label for="rate">Accrual rate (hours PTO per hour worked)</label><input id="rate" type="number" min="0" step="any" value="0.0385"></div>
+<div><label for="worked">Hours worked</label><input id="worked" type="number" min="0" step="any" value="40"></div>
+</div>
+<p class="small muted">Tip: "1 hour per 30 worked" is a rate of 1 ÷ 30 = 0.0333.</p>
+<div id="r2" aria-live="polite"></div>
+</section>
+<section class="card" aria-labelledby="s3">
+<h2 id="s3" style="margin-top:0">3. Project your balance to a date</h2>
+<p class="small muted" style="margin-top:0">Uses the per-pay-period accrual and pay frequency from section 1.</p>
+<div class="row">
+<div><label for="start">Current balance (hours)</label><input id="start" type="number" step="any" value="12"></div>
+<div><label for="target">Project to date</label><input id="target" type="date"></div>
+<div><label for="used">Hours you plan to use before then</label><input id="used" type="number" min="0" step="any" value="16"></div>
+<div><label for="cap">Maximum balance / cap (hours, 0 = none)</label><input id="cap" type="number" min="0" step="any" value="0"></div>
+<div><label for="carry">Year-end carryover limit (hours, 0 = none)</label><input id="carry" type="number" min="0" step="any" value="0"></div>
+</div>
+<div id="r3" aria-live="polite" style="margin-top:14px"></div>
+</section>
+<p><button type="button" id="copy">Copy results</button> <button type="button" class="secondary" id="reset">Reset</button></p>
+<p class="small muted">Estimates for planning only, not legal advice. Accrual rules, caps, carryover and payout of unused time are set by each employer's policy, and state or local laws vary. Check your handbook or HR team for the numbers that apply to you.</p>
+
+<section class="promo" aria-labelledby="promo-h">
+<h3 id="promo-h">Track it all in one place</h3>
+<p>Shift Scheduler + PTO Tracker ($12) — Excel &amp; Google Sheets template with weekly schedules and PTO balances.</p>
+<a class="btn" href="https://cleanrowstudio.gumroad.com/l/shift-scheduler-pto">Get the Shift Scheduler + PTO Tracker</a>
+</section>
+
+<h2>How PTO accrual is calculated</h2>
+<p>Most accrual policies boil down to three simple formulas. The calculator converts days to hours first (days × hours per day).</p>
+<ul>
+<li><strong>Per pay period</strong> = annual PTO hours ÷ pay periods per year (52 weekly, 26 biweekly, 24 semimonthly, 12 monthly).</li>
+<li><strong>Per hour worked</strong> = annual PTO hours ÷ hours worked per year. A full-time year is usually assumed to be 40 × 52 = 2,080 hours; change it if your schedule differs.</li>
+<li><strong>Accrued</strong> = accrual rate × hours worked.</li>
+<li><strong>Projected balance</strong> = current balance + (accrual per period × paydays until the date) − hours used. If you set a cap, accrual stops while the balance sits at the cap. Planned hours used are spread evenly across the pay periods, and a carryover limit shows how much of the balance would roll into a new year.</li>
+</ul>
+<p>Paydays are counted from today: every 7 or 14 days for weekly and biweekly pay, the 15th and last day of the month for semimonthly, and the last day of the month for monthly. Your actual pay dates may differ by a period.</p>
+
+<h2>Worked example</h2>
+<p>An employee earns 80 hours (10 days) of PTO a year and is paid biweekly. Per pay period: 80 ÷ 26 = <strong>3.077 hours</strong>. Per hour worked: 80 ÷ 2,080 = <strong>0.0385 hours</strong>, so a 40-hour week accrues 0.0385 × 40 = <strong>1.54 hours</strong>. Starting from 12 hours, after 13 biweekly paydays (about six months) and 16 hours used, the balance would be 12 + 3.077 × 13 − 16 = <strong>36 hours</strong>.</p>
+
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2><details><summary>How much PTO do I get per pay period?</summary><p>Divide your annual PTO hours by the number of pay periods in a year. With 80 hours a year, that is 3.08 hours biweekly, 1.54 hours weekly, 3.33 hours semimonthly or 6.67 hours monthly. For 120 hours a year paid biweekly, it is 4.62 hours per paycheck.</p></details>
+<details><summary>How do I calculate PTO hours per hour worked?</summary><p>Divide annual PTO hours by the hours worked in a year. With 2,080 hours (40 hours × 52 weeks), 80 hours of PTO is 0.0385 hours per hour worked, 120 hours is 0.0577, and 160 hours is 0.0769. Multiply the rate by hours worked to see what you have earned.</p></details>
+<details><summary>Why does my pay stub show a slightly different number?</summary><p>Payroll systems often round the per-period rate (for example to 3.08 or 3.0769 hours), may accrue only on hours actually worked rather than scheduled hours, and may exclude overtime or unpaid leave. Small differences add up over a year, so use your pay stub as the source of truth.</p></details>
+<details><summary>What is a PTO cap or maximum balance?</summary><p>Some employers stop accrual once your balance reaches a set maximum, often a multiple of the annual amount. You start earning again after you use some time. Set the cap field to see how much accrual you would miss if you stay at the maximum.</p></details>
+<details><summary>What happens to unused PTO at the end of the year?</summary><p>It depends on the employer's policy and where you work. Some policies let all unused time roll over, some allow a limited carryover, and some require that time be used or paid out. Rules on forfeiting or paying out accrued time differ by state, so check your policy and local rules.</p></details>
+<details><summary>Should part-time employees use 2,080 hours?</summary><p>No. Use the hours actually expected in a year, for example 20 hours × 52 weeks = 1,040 hours. Part-time accrual is usually stated as a per-hour-worked rate, so section 2 of the calculator is often the most useful for hourly and part-time staff.</p></details></section>
+
+<p class="small muted" style="margin-top:28px"><strong>More free calculators:</strong> <a href="../rental-profit-calculator/">Short-Term Rental Profit Calculator</a> · <a href="../budget-calculator/">Budget Calculator (50/30/20 &amp; Zero-Based)</a> · <a href="../calculators/">All calculators</a></p>
+</main>
+<footer class="site"><div class="in">Free tools by Cleanrow Studio. Everything runs in your browser; nothing you enter is uploaded. <a href="https://cleanrowstudio.gumroad.com">Templates &amp; tools store</a> · <a href="../about/">About &amp; privacy</a></div></footer>
+<script>
+function copyText(t,btn){var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1500)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb()})}else fb();function fb(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}}
+var USD=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});function usd(n){return isFinite(n)?USD.format(n):'—'}
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0}
+function fmt(n,d){return isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d==null?2:d}):'—'}
+// CALC:BEGIN
+var PERIODS={weekly:52,biweekly:26,semimonthly:24,monthly:12};
+function annualHours(amount,unit,hoursPerDay){return unit==='days'?amount*hoursPerDay:amount}
+function perPeriod(annual,freq){return annual/PERIODS[freq]}
+function perHourRate(annual,hoursWorkedPerYear){return hoursWorkedPerYear>0?annual/hoursWorkedPerYear:0}
+function accrued(rate,hours){return rate*hours}
+function countPaydays(start,end,freq){
+ // paydays strictly after start, up to and including end (dates as Y-M-D strings or Date)
+ var s=new Date(start),e=new Date(end);s.setHours(0,0,0,0);e.setHours(0,0,0,0);
+ if(!(e>s))return 0;
+ var days=Math.round((e-s)/864e5);
+ if(freq==='weekly')return Math.floor(days/7);
+ if(freq==='biweekly')return Math.floor(days/14);
+ var n=0,d=new Date(s.getFullYear(),s.getMonth(),1);
+ while(d<=e){var y=d.getFullYear(),m=d.getMonth(),last=new Date(y,m+1,0),mid=new Date(y,m,15);
+  if(freq==='semimonthly'&&mid>s&&mid<=e)n++;
+  if(last>s&&last<=e)n++;
+  d=new Date(y,m+1,1);}
+ return n;}
+function project(o){
+ // o: start, perPeriod, periods, used, cap (0 = none), carry (0 = none)
+ var bal=o.start,usedPer=o.periods>0?o.used/o.periods:0,lost=0;
+ for(var i=0;i<o.periods;i++){var next=bal+o.perPeriod-usedPer;if(o.cap>0&&next>o.cap){lost+=next-Math.max(o.cap,bal-usedPer);next=Math.max(o.cap,bal-usedPer)}bal=next}
+ if(o.periods===0)bal=o.start-o.used;
+ var carried=o.carry>0?Math.min(Math.max(bal,0),o.carry):Math.max(bal,0);
+ return {balance:bal,earned:o.perPeriod*o.periods,notAccrued:lost,carryover:carried,overCarry:Math.max(bal,0)-carried};}
+// CALC:END
+var $=function(i){return document.getElementById(i)};
+var FREQNAME={weekly:'weekly',biweekly:'biweekly',semimonthly:'semimonthly',monthly:'monthly'};
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var t=new Date();var def=new Date(t.getFullYear(),11,31);if(def-t<30*864e5)def=new Date(t.getFullYear()+1,11,31);$('target').value=iso(def);
+var lines=[];
+function stat(label,val){return '<div><div class="small muted">'+label+'</div><div class="stat">'+val+'</div></div>'}
+function calc(){
+ var ah=annualHours(num('amt'),$('unit').value,num('hpd')),fr=$('freq').value,pp=perPeriod(ah,fr),rate=perHourRate(ah,num('hpy'));
+ $('hpd').disabled=$('unit').value!=='days';
+ var tbl='<div class="tablewrap" style="margin-top:12px"><table><caption class="small muted" style="text-align:left;padding:6px 8px">Per pay period for '+fmt(ah,2)+' hours a year</caption><thead><tr><th scope="col">Frequency</th><th scope="col">Periods</th><th scope="col">Hours per period</th></tr></thead><tbody>'+Object.keys(PERIODS).map(function(k){return '<tr><td>'+k[0].toUpperCase()+k.slice(1)+'</td><td>'+PERIODS[k]+'</td><td>'+fmt(perPeriod(ah,k),3)+'</td></tr>'}).join('')+'</tbody></table></div>';
+ $('r1').innerHTML='<div class="row">'+stat('Annual PTO (hours)',fmt(ah,2))+stat('Per '+FREQNAME[fr]+' pay period',fmt(pp,3)+' hrs')+stat('Per hour worked',fmt(rate,4)+' hrs')+'</div>'+tbl;
+ var acc=accrued(num('rate'),num('worked'));
+ $('r2').innerHTML='<div class="row">'+stat('PTO accrued',fmt(acc,2)+' hrs')+stat('Equivalent days ('+fmt(num('hpd')||8)+' hrs)',fmt(acc/(num('hpd')||8),2))+'</div>';
+ var n=countPaydays(new Date(),$('target').value+'T00:00:00',fr);
+ var p=project({start:num('start'),perPeriod:pp,periods:n,used:num('used'),cap:num('cap'),carry:num('carry')});
+ var h='<div class="row">'+stat('Paydays until date',n)+stat('PTO earned',fmt(p.earned,2)+' hrs')+stat('Projected balance',fmt(p.balance,2)+' hrs')+'</div>';
+ if(p.notAccrued>0.0001)h+='<p class="small" style="color:var(--warn)">The cap stops about '+fmt(p.notAccrued,2)+' hours from accruing.</p>';
+ if(num('carry')>0)h+='<p class="small">Would carry over (up to '+fmt(num('carry'))+' hrs): <strong>'+fmt(p.carryover,2)+' hrs</strong>. Above the limit: <strong>'+fmt(p.overCarry,2)+' hrs</strong> (used, paid out or forfeited depending on policy and law).</p>';
+ if(p.balance<0)h+='<p class="small" style="color:var(--warn)">Planned use exceeds the projected balance.</p>';
+ $('r3').innerHTML=h;
+ lines=['PTO accrual estimate','Annual PTO: '+fmt(ah,2)+' hours','Per '+FREQNAME[fr]+' pay period: '+fmt(pp,3)+' hours','Per hour worked: '+fmt(rate,4)+' hours (based on '+fmt(num('hpy'))+' hours/year)','Accrued at '+num('rate')+' x '+fmt(num('worked'))+' hours: '+fmt(acc,2)+' hours','Projected balance on '+$('target').value+': '+fmt(p.balance,2)+' hours ('+n+' paydays, '+fmt(num('used'))+' hours used)'];
+ if(num('carry')>0)lines.push('Carryover: '+fmt(p.carryover,2)+' hours; above limit: '+fmt(p.overCarry,2)+' hours');
+}
+document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+$('copy').addEventListener('click',function(){copyText(lines.join('\n'),this)});
+$('reset').addEventListener('click',function(){location.reload()});
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50/30/20 &amp; Zero-Based Budget Calculator (Monthly, Free)</title>
+<meta name="description" content="Free monthly budget calculator. Split take-home pay with the 50/30/20 rule or build a zero-based budget until every dollar is assigned. Saves in your browser.">
+<link rel="canonical" href="https://echoredseven.github.io/cleanrow-tools/budget-calculator/">
+<meta property="og:title" content="50/30/20 &amp; Zero-Based Budget Calculator (Monthly, Free)">
+<meta property="og:description" content="Free monthly budget calculator. Split take-home pay with the 50/30/20 rule or build a zero-based budget until every dollar is assigned. Saves in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://echoredseven.github.io/cleanrow-tools/budget-calculator/">
+<meta property="og:site_name" content="Cleanrow Studio Free Tools">
+<link rel="stylesheet" href="../styles.css">
+<style>[role=tablist]{display:flex;gap:8px;margin:8px 0 0}[role=tab][aria-selected=false]{background:var(--accent-soft);color:var(--ink)}
+.zb-row{display:grid;grid-template-columns:1fr 140px auto;gap:8px;align-items:center;margin:6px 0}.zb-row button{padding:8px 12px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:12px 0}.bar span{display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Budget Calculator (50/30/20 and Zero-Based)",
+   "url": "https://echoredseven.github.io/cleanrow-tools/budget-calculator/",
+   "description": "Free monthly budget calculator. Split take-home pay with the 50/30/20 rule or build a zero-based budget until every dollar is assigned. Saves in your browser.",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any (web browser)",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Cleanrow Studio"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the 50/30/20 budget rule?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is a simple guideline that splits take-home pay into three buckets: about 50% for needs, 30% for wants and 20% for savings and extra debt payments. It is a starting point, not a strict rule, and many people adjust the percentages to fit their costs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I use gross or net income?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use take-home (net) pay, the amount that actually lands in your account each month. If retirement contributions are already taken out of your paycheck, you can count them as part of your savings when judging how close you are to 20%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a zero-based budget?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A zero-based budget assigns every dollar of income to a category, including savings, until income minus planned spending equals zero. It does not mean spending everything; it means every dollar has a planned purpose before the month starts."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if my needs are more than 50%?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That is common where housing is expensive. Adjust the percentages to reflect reality, then look for the biggest fixed costs you could lower over time. The split is a benchmark, and the useful part is seeing where the money goes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I budget with irregular income?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Build the budget on a conservative monthly figure, such as your lowest recent month. In good months, assign the extra to savings, a buffer for lean months or debt. A zero-based budget works well here because you can re-run it whenever income arrives."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my data stored anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only in your own browser, using local storage, so your numbers are still there when you come back on the same device. Nothing is sent to a server. Clearing your browser data removes it."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="../">Cleanrow Studio · Free Tools</a><nav><a href="../remove-duplicates-csv/">CSV Dedupe</a><a href="../chord-transposer/">Chord Transposer</a><a href="../calculators/">Calculators</a></nav></div></header>
+<main>
+<h1>Budget Calculator: 50/30/20 and Zero-Based</h1>
+<p class="lede">Two simple ways to plan a monthly budget. Use the 50/30/20 split for a quick benchmark, or switch to zero-based budgeting to give every dollar a job.</p>
+
+<div role="tablist" aria-label="Budget method">
+<button type="button" role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a">50/30/20 split</button>
+<button type="button" role="tab" id="tab-b" aria-selected="false" aria-controls="panel-b" tabindex="-1">Zero-based budget</button>
+</div>
+<section class="card" role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+<div class="row">
+<div><label for="inc-a">Monthly take-home income ($)</label><input id="inc-a" type="number" min="0" step="any" value="4000"></div>
+<div><label for="pn">Needs (%)</label><input id="pn" type="number" min="0" max="100" step="any" value="50"></div>
+<div><label for="pw">Wants (%)</label><input id="pw" type="number" min="0" max="100" step="any" value="30"></div>
+<div><label for="ps">Savings &amp; debt payoff (%)</label><input id="ps" type="number" min="0" max="100" step="any" value="20"></div>
+</div>
+<div id="out-a" aria-live="polite"></div>
+<p style="margin-bottom:0"><button type="button" id="copy-a">Copy results</button></p>
+</section>
+<section class="card" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+<label for="inc-b">Monthly take-home income ($)</label><input id="inc-b" type="number" min="0" step="any" value="4000" style="max-width:240px">
+<h2 style="font-size:1.1rem">Categories</h2>
+<div id="rows"></div>
+<p><button type="button" class="secondary" id="add">+ Add category</button> <button type="button" class="secondary" id="restore">Restore defaults</button></p>
+<div id="out-b" aria-live="polite"></div>
+<p style="margin-bottom:0"><button type="button" id="copy-b">Copy results</button></p>
+</section>
+<p class="small muted">Your entries are saved in this browser only (local storage). Educational tool, not financial advice.</p>
+
+<section class="promo" aria-labelledby="promo-h">
+<h3 id="promo-h">Keep it going all year</h3>
+<p>Zero-Based Budget Planner ($7) for Excel &amp; Google Sheets.</p>
+<a class="btn" href="https://cleanrowstudio.gumroad.com/l/zero-based-budget">Get the Zero-Based Budget Planner</a>
+<p class="small" style="margin:12px 0 0">Earn on the side? See <a href="https://cleanrowstudio.gumroad.com/l/side-hustle-bookkeeping">Side Hustle Bookkeeping ($9)</a> to track income and expenses.</p>
+</section>
+
+<h2>How it's calculated</h2>
+<p><strong>50/30/20:</strong> needs = income × 50%, wants = income × 30%, savings = income × 20%. Use take-home pay (after taxes and payroll deductions). Needs are bills you must pay: housing, utilities, groceries, insurance, minimum debt payments and transport. Wants are everything optional. Savings covers emergency fund, retirement and extra debt payments. You can change the percentages, for example to 60/20/20 in a high-cost area; they should add up to 100%.</p>
+<p><strong>Zero-based:</strong> left to assign = income − sum of all category amounts. The goal is $0: every dollar has a job, including savings. A positive number means money is still unassigned; a negative number means you have planned to spend more than you earn.</p>
+
+<h2>Worked example</h2>
+<p>With $4,000 a month in take-home pay, 50/30/20 gives <strong>$2,000</strong> for needs, <strong>$1,200</strong> for wants and <strong>$800</strong> for savings. In a zero-based budget, the default categories add up to $3,700, leaving <strong>$300</strong> to assign; putting it toward savings or a sinking fund brings the balance to $0.</p>
+
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2><details><summary>What is the 50/30/20 budget rule?</summary><p>It is a simple guideline that splits take-home pay into three buckets: about 50% for needs, 30% for wants and 20% for savings and extra debt payments. It is a starting point, not a strict rule, and many people adjust the percentages to fit their costs.</p></details>
+<details><summary>Should I use gross or net income?</summary><p>Use take-home (net) pay, the amount that actually lands in your account each month. If retirement contributions are already taken out of your paycheck, you can count them as part of your savings when judging how close you are to 20%.</p></details>
+<details><summary>What is a zero-based budget?</summary><p>A zero-based budget assigns every dollar of income to a category, including savings, until income minus planned spending equals zero. It does not mean spending everything; it means every dollar has a planned purpose before the month starts.</p></details>
+<details><summary>What if my needs are more than 50%?</summary><p>That is common where housing is expensive. Adjust the percentages to reflect reality, then look for the biggest fixed costs you could lower over time. The split is a benchmark, and the useful part is seeing where the money goes.</p></details>
+<details><summary>How do I budget with irregular income?</summary><p>Build the budget on a conservative monthly figure, such as your lowest recent month. In good months, assign the extra to savings, a buffer for lean months or debt. A zero-based budget works well here because you can re-run it whenever income arrives.</p></details>
+<details><summary>Is my data stored anywhere?</summary><p>Only in your own browser, using local storage, so your numbers are still there when you come back on the same device. Nothing is sent to a server. Clearing your browser data removes it.</p></details></section>
+
+<p class="small muted" style="margin-top:28px"><strong>More free calculators:</strong> <a href="../pto-accrual-calculator/">PTO Accrual Calculator</a> · <a href="../rental-profit-calculator/">Short-Term Rental Profit Calculator</a> · <a href="../calculators/">All calculators</a></p>
+</main>
+<footer class="site"><div class="in">Free tools by Cleanrow Studio. Everything runs in your browser; nothing you enter is uploaded. <a href="https://cleanrowstudio.gumroad.com">Templates &amp; tools store</a> · <a href="../about/">About &amp; privacy</a></div></footer>
+<script>
+function copyText(t,btn){var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1500)};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb()})}else fb();function fb(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}}
+var USD=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});function usd(n){return isFinite(n)?USD.format(n):'—'}
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0}
+function fmt(n,d){return isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d==null?2:d}):'—'}
+// CALC:BEGIN
+function split503020(income,pn,pw,ps){return {needs:income*pn/100,wants:income*pw/100,savings:income*ps/100,totalPct:pn+pw+ps}}
+function zeroBased(income,rows){var t=0;for(var i=0;i<rows.length;i++){var v=parseFloat(rows[i].amount);if(isFinite(v))t+=v}return {assigned:t,left:income-t}}
+// CALC:END
+var $=function(i){return document.getElementById(i)};var KEY='cleanrow-budget-v1';
+var DEF=[['Housing (rent/mortgage)',1300],['Utilities',180],['Groceries',500],['Transportation',300],['Insurance',150],['Phone & internet',100],['Debt payments',200],['Savings & emergency fund',400],['Dining out',200],['Personal & household',150],['Subscriptions',50],['Gifts & giving',75],['Miscellaneous',95]];
+var rows=DEF.map(function(d){return {name:d[0],amount:d[1]}}),ta='',tb='',uid=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({a:{inc:$('inc-a').value,pn:$('pn').value,pw:$('pw').value,ps:$('ps').value},b:{inc:$('inc-b').value,rows:rows}}))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(!s)return;['pn','pw','ps'].forEach(function(k){if(s.a&&s.a[k]!=null)$(k).value=s.a[k]});if(s.a&&s.a.inc!=null)$('inc-a').value=s.a.inc;if(s.b){if(s.b.inc!=null)$('inc-b').value=s.b.inc;if(Array.isArray(s.b.rows))rows=s.b.rows}}catch(e){}}
+function stat(l,v){return '<div><div class="small muted">'+l+'</div><div class="stat">'+v+'</div></div>'}
+function calcA(){var inc=num('inc-a'),pn=num('pn'),pw=num('pw'),ps=num('ps'),r=split503020(inc,pn,pw,ps);
+ var h='<div class="row" style="margin-top:14px">'+stat('Needs ('+fmt(pn,1)+'%)',usd(r.needs))+stat('Wants ('+fmt(pw,1)+'%)',usd(r.wants))+stat('Savings ('+fmt(ps,1)+'%)',usd(r.savings))+'</div>';
+ h+='<div class="bar" aria-hidden="true"><span style="width:'+Math.max(0,pn)/Math.max(r.totalPct,100)*100+'%;background:var(--accent)"></span><span style="width:'+Math.max(0,pw)/Math.max(r.totalPct,100)*100+'%;background:#d08a2c"></span><span style="width:'+Math.max(0,ps)/Math.max(r.totalPct,100)*100+'%;background:#5b7fbf"></span></div>';
+ h+='<p class="small">Weekly equivalent: needs '+usd(r.needs*12/52)+', wants '+usd(r.wants*12/52)+', savings '+usd(r.savings*12/52)+'. Yearly savings: <strong>'+usd(r.savings*12)+'</strong>.</p>';
+ if(Math.abs(r.totalPct-100)>1e-9)h+='<p class="small" style="color:var(--warn)">Your percentages add up to '+fmt(r.totalPct,2)+'%, not 100%.</p>';
+ $('out-a').innerHTML=h;ta=['50/30/20 budget','Monthly take-home: '+usd(inc),'Needs ('+fmt(pn,1)+'%): '+usd(r.needs),'Wants ('+fmt(pw,1)+'%): '+usd(r.wants),'Savings ('+fmt(ps,1)+'%): '+usd(r.savings)].join('\n');save();}
+function renderRows(){var c=$('rows');c.innerHTML='';rows.forEach(function(r,i){var id='zb'+(uid++);var d=document.createElement('div');d.className='zb-row';
+ d.innerHTML='<div><label class="sr-only" for="'+id+'n">Category '+(i+1)+' name</label><input id="'+id+'n" type="text"></div><div><label class="sr-only" for="'+id+'a">Category '+(i+1)+' amount in dollars</label><input id="'+id+'a" type="number" min="0" step="any"></div><button type="button" class="secondary" aria-label="Remove category '+(i+1)+'">Remove</button>';
+ var n=d.querySelector('input[type=text]'),a=d.querySelector('input[type=number]');n.value=r.name;a.value=r.amount;
+ n.addEventListener('input',function(){r.name=n.value;calcB()});a.addEventListener('input',function(){r.amount=a.value;calcB()});
+ d.querySelector('button').addEventListener('click',function(){rows.splice(i,1);renderRows();calcB();var bs=c.querySelectorAll('button');(bs[Math.min(i,bs.length-1)]||$('add')).focus()});
+ c.appendChild(d)});}
+function calcB(){var inc=num('inc-b'),r=zeroBased(inc,rows),l=Math.round(r.left*100)/100;
+ var msg=l===0?'Every dollar is assigned.':(l>0?'Assign the rest to a category to reach $0.':'You have assigned more than your income. Reduce some categories.');
+ $('out-b').innerHTML='<div class="row">'+stat('Income',usd(inc))+stat('Assigned',usd(r.assigned))+stat('Left to assign',usd(l))+'</div><p class="small" style="'+(l<0?'color:var(--warn)':'')+'">'+msg+'</p>';
+ tb=['Zero-based budget','Monthly take-home: '+usd(inc)].concat(rows.map(function(x){return (x.name||'(unnamed)')+': '+usd(parseFloat(x.amount)||0)})).concat(['Assigned: '+usd(r.assigned),'Left to assign: '+usd(l)]).join('\n');save();}
+['inc-a','pn','pw','ps'].forEach(function(k){$(k).addEventListener('input',calcA)});$('inc-b').addEventListener('input',calcB);
+$('add').addEventListener('click',function(){rows.push({name:'',amount:''});renderRows();calcB();var t=$('rows').querySelectorAll('input[type=text]');t[t.length-1].focus()});
+$('restore').addEventListener('click',function(){rows=DEF.map(function(d){return {name:d[0],amount:d[1]}});renderRows();calcB()});
+$('copy-a').addEventListener('click',function(){copyText(ta,this)});$('copy-b').addEventListener('click',function(){copyText(tb,this)});
+var tabs=[$('tab-a'),$('tab-b')];function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight')j=(i+1)%2;else if(k==='ArrowLeft')j=(i+1)%2;else if(k==='Home')j=0;else if(k==='End')j=1;if(j!=null){e.preventDefault();sel(tabs[j],true)}})});
+if(location.hash==='#zero-based')sel(tabs[1]);
+load();renderRows();calcA();calcB();
+</script>
+</body>
+</html>

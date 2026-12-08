@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chord Transposer &amp; Capo Finder for Guitar – Free Tool</title>
+<meta name="description" content="Transpose chords to any key, pick sharps or flats, and find the best capo position with open shapes. Free chord transposer and capo chart for guitar.">
+<link rel="canonical" href="https://echoredseven.github.io/cleanrow-tools/chord-transposer/">
+<meta property="og:title" content="Chord Transposer &amp; Capo Finder for Guitar – Free Tool">
+<meta property="og:description" content="Paste a chord sheet, transpose it to any key and see which capo fret lets you play it with easy open shapes. Runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://echoredseven.github.io/cleanrow-tools/chord-transposer/">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.inline{display:flex;gap:6px;align-items:center}
+.inline input{max-width:90px;text-align:center}
+.inline button{padding:8px 12px}
+textarea.sheet{min-height:220px;white-space:pre;overflow:auto;tab-size:4}
+.status{min-height:1.4em}
+.err{color:var(--warn)}
+tr.best td{background:var(--accent-soft);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--accent);color:var(--accent-ink);margin-left:6px}
+.shapes{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.answer{font-size:1.15rem;margin:12px 0 0}
+#chart td,#chart th{text-align:center}#chart td:first-child,#chart th:first-child{text-align:left}
+.sr{position:absolute;left:-9999px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{
+header.site,footer.site,.promo,.noprint{display:none!important}
+body.print-chart main>*:not(#chart-section){display:none!important}
+.tablewrap{max-height:none;overflow:visible}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chord Transposer & Capo Finder for Guitar","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","url":"https://echoredseven.github.io/cleanrow-tools/chord-transposer/","description":"Free browser tool that transposes chord sheets to any key, chooses sharps or flats, finds the best capo position for open chord shapes and prints a capo chart.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Cleanrow Studio"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I transpose chords to another key?","acceptedAnswer":{"@type":"Answer","text":"Count the semitones between the original key and the new key, then move every chord root (and every slash-chord bass note) by that same number of semitones. Keep the chord quality unchanged: a minor seventh stays a minor seventh. The tool above does this for a whole chord sheet at once."}},
+{"@type":"Question","name":"What key am I playing in with a capo?","acceptedAnswer":{"@type":"Answer","text":"Add the capo fret number to the key of the shapes you are playing, one semitone per fret. G shapes with a capo on fret 3 sound in Bb (G, G#, A, Bb). A shapes on fret 1 also sound in Bb."}},
+{"@type":"Question","name":"Should transposed chords use sharps or flats?","acceptedAnswer":{"@type":"Answer","text":"Follow the key signature of the new key. Flat keys such as F, Bb, Eb, Ab and Db, and their relative minors, are written with flats; sharp keys such as G, D, A, E, B and F# use sharps. A# and Bb are the same pitch, so either name sounds identical, but the key-appropriate spelling is easier to read."}},
+{"@type":"Question","name":"Does transposing change minor, seventh or sus chords?","acceptedAnswer":{"@type":"Answer","text":"No. Transposing only moves the root and bass note. Every interval inside the chord stays the same, so Em7 moved up two semitones becomes F#m7 and Dsus4 becomes Esus4."}},
+{"@type":"Question","name":"How do I choose the best capo position for my voice?","acceptedAnswer":{"@type":"Answer","text":"First find the key that suits your voice, for example by transposing a few semitones at a time until the melody sits comfortably. Then use the capo finder to see which fret lets you play that key with open shapes such as C, A, G, E or D."}},
+{"@type":"Question","name":"Is a capo on fret 12 the same as no capo?","acceptedAnswer":{"@type":"Answer","text":"It is the same key, one octave higher. Twelve semitones make an octave, so the note names repeat, which is why capo charts usually stop well before fret 12."}}
+]}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="../">Cleanrow Studio · Free Tools</a><nav><a href="../remove-duplicates-csv/">CSV Dedupe</a><a href="../chord-transposer/">Chord Transposer</a><a href="../calculators/">Calculators</a></nav></div></header>
+<main>
+<h1>Chord Transposer &amp; Capo Finder for Guitar</h1>
+<p class="lede">Paste a chord sheet, transpose it to any key, and find the capo fret that lets you play it with easy open shapes. Everything runs in your browser.</p>
+
+<section class="card noprint" aria-labelledby="t-head">
+<h2 id="t-head" style="margin-top:0">Transpose chords</h2>
+<label for="src">Chord sheet or chord list</label>
+<textarea id="src" class="sheet" spellcheck="false" placeholder="Chords above lyrics, inline chords like [G]Hello [D/F#]there, or a plain list: G D/F# Em C"></textarea>
+<div class="actions">
+<button type="button" class="secondary" id="example">Load example</button>
+<button type="button" class="secondary" id="clear">Clear</button>
+</div>
+<div class="row">
+<div><label for="fromKey">Original key</label><select id="fromKey"></select></div>
+<div><label for="semis">Transpose by (semitones)</label>
+<div class="inline"><button type="button" class="secondary" id="down" aria-label="Down one semitone">−1</button><input id="semis" type="number" min="-11" max="11" step="1" value="0" inputmode="numeric"><button type="button" class="secondary" id="up" aria-label="Up one semitone">+1</button></div></div>
+<div><label for="toKey">Or pick a target key</label><select id="toKey"></select></div>
+<div><label for="spell">Spelling</label><select id="spell"><option value="auto">Auto (by key)</option><option value="sharp">Sharps (#)</option><option value="flat">Flats (b)</option></select></div>
+</div>
+<p class="status small" id="tStatus" role="status" aria-live="polite"></p>
+<label for="out">Transposed result</label>
+<textarea id="out" class="sheet" readonly spellcheck="false"></textarea>
+<div class="actions">
+<button type="button" id="copy">Copy result</button>
+<button type="button" class="secondary" id="dl">Download .txt</button>
+<button type="button" class="secondary" id="toCapo">Find a capo for these chords</button>
+<span class="small muted" id="copyMsg" role="status" aria-live="polite"></span>
+</div>
+</section>
+
+<section class="card noprint" aria-labelledby="c-head">
+<h2 id="c-head" style="margin-top:0">Capo finder</h2>
+<p class="small muted">Choose the key the song should sound in, or paste its chords. Each row shows which shapes to finger with the capo on that fret. Highlighted rows use the most open-friendly shapes.</p>
+<div class="row">
+<div><label for="cKey">Song key (sounding)</label><select id="cKey"></select></div>
+<div style="grid-column:span 2"><label for="cChords">Chords (optional, overrides key)</label><input id="cChords" type="text" spellcheck="false" placeholder="e.g. Bb F/A Gm Eb"></div>
+</div>
+<p class="status small" id="cStatus" role="status" aria-live="polite"></p>
+<div class="tablewrap"><table id="capoTable"><caption class="sr">Capo positions and the shapes to play</caption><thead><tr><th scope="col">Capo fret</th><th scope="col">Play shapes in</th><th scope="col">Chord shapes</th><th scope="col">Open-shape fit</th></tr></thead><tbody></tbody></table></div>
+
+<h3>Reverse: what key does it sound in?</h3>
+<div class="row">
+<div><label for="rShape">I play shapes in</label><select id="rShape"></select></div>
+<div><label for="rCapo">with the capo on fret</label><select id="rCapo"></select></div>
+</div>
+<p class="answer" id="rOut" role="status" aria-live="polite"></p>
+</section>
+
+<section class="card" id="chart-section" aria-labelledby="ch-head">
+<h2 id="ch-head" style="margin-top:0">Capo chart</h2>
+<p class="small muted">Find your shape on the left and the capo fret along the top; the cell is the key you will hear.</p>
+<div class="tablewrap"><table id="chart"><caption class="sr">Capo chart: open shape key by capo fret gives the sounding key</caption><thead></thead><tbody></tbody></table></div>
+<div class="actions noprint"><button type="button" class="secondary" id="printChart">Print capo chart</button></div>
+</section>
+
+<aside class="promo">
+<h3>Hear it, then go further</h3>
+<p>Want to hear it and find new progressions? <a href="https://cleanrowstudio.gumroad.com/l/strumwright">Strumwright ($7)</a> is a guitar progression generator with auto-capo, strum playback and MIDI export for Logic, GarageBand, Ableton and more.</p>
+<p class="small">Producers: the <a href="https://cleanrowstudio.gumroad.com/l/guitar-midi-pack">Strumwright Guitar MIDI Pack ($7)</a> has 44 progressions in all 12 keys (1,584 MIDI files).</p>
+</aside>
+
+<h2>How to transpose chords</h2>
+<p>Western music divides the octave into twelve equal semitones: C, C#/Db, D, D#/Eb, E, F, F#/Gb, G, G#/Ab, A, A#/Bb, B, then C again. On a guitar, each fret is one semitone. To transpose a song, decide how many semitones to move, then move every chord root by exactly that amount. If the song is in G and you want it in Bb, that is three semitones up (G → G# → A → Bb), so G becomes Bb, D becomes F, Em becomes Gm and C becomes Eb.</p>
+<p>Only the root and, for slash chords, the bass note change. The chord quality stays the same, so a D/F# moved up three semitones becomes F/A, and an F#m7b5 moved down one semitone becomes Fm7b5. Because every chord moves by the same interval, the relationships between them stay intact and the song sounds the same, just higher or lower.</p>
+<p>Spelling matters for readability. Keys with flats in their key signature (F, Bb, Eb, Ab, Db and their relative minors) are normally written with flat names; sharp keys (G, D, A, E, B, F#) use sharp names. C major and A minor have no sharps or flats, so their borrowed chords usually appear as Bb, Eb and Ab but F# and C#. The “Auto” setting above follows those conventions; you can force sharps or flats if your band chart uses a different habit.</p>
+<p>The transposer recognises chords written on their own line above the lyrics and chords inside square brackets, such as [Am]. A line is treated as a chord line only when most of its words are valid chord names, so lyrics that start with “A” are left alone. Spacing on chord lines is kept so chords stay above the right syllable wherever possible.</p>
+
+<h2>How a capo works</h2>
+<p>A capo clamps across all six strings and acts like a movable nut. With the capo on fret 3, every open string sounds three semitones higher, so the familiar G-shape chord now sounds as Bb. The shapes under your fingers stay the same; only the pitch changes. That is why guitarists talk about “playing G shapes, capo 3” for a song in Bb.</p>
+<p>To work out the sounding key, add the capo fret to the shape key. To go the other way, subtract: for a song in Bb, capo 1 gives A shapes, capo 3 gives G shapes, capo 6 gives E shapes and capo 8 gives D shapes. The most comfortable choices are usually the open-chord keys C, A, G, E and D (or Am, Em and Dm for minor songs), because their main chords avoid full barres. Higher capo positions brighten the tone and shorten the fret spacing, so pick a fret that suits both the key and the sound you want.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How do I transpose chords to another key?</summary><p>Count the semitones between the original key and the new key, then move every chord root (and every slash-chord bass note) by that same number of semitones. Keep the chord quality unchanged: a minor seventh stays a minor seventh. The tool above does this for a whole chord sheet at once.</p></details>
+<details><summary>What key am I playing in with a capo?</summary><p>Add the capo fret number to the key of the shapes you are playing, one semitone per fret. G shapes with a capo on fret 3 sound in Bb (G, G#, A, Bb). A shapes on fret 1 also sound in Bb.</p></details>
+<details><summary>Should transposed chords use sharps or flats?</summary><p>Follow the key signature of the new key. Flat keys such as F, Bb, Eb, Ab and Db, and their relative minors, are written with flats; sharp keys such as G, D, A, E, B and F# use sharps. A# and Bb are the same pitch, so either name sounds identical, but the key-appropriate spelling is easier to read.</p></details>
+<details><summary>Does transposing change minor, seventh or sus chords?</summary><p>No. Transposing only moves the root and bass note. Every interval inside the chord stays the same, so Em7 moved up two semitones becomes F#m7 and Dsus4 becomes Esus4.</p></details>
+<details><summary>How do I choose the best capo position for my voice?</summary><p>First find the key that suits your voice, for example by transposing a few semitones at a time until the melody sits comfortably. Then use the capo finder to see which fret lets you play that key with open shapes such as C, A, G, E or D.</p></details>
+<details><summary>Is a capo on fret 12 the same as no capo?</summary><p>It is the same key, one octave higher. Twelve semitones make an octave, so the note names repeat, which is why capo charts usually stop well before fret 12.</p></details>
+</div>
+</main>
+<footer class="site"><div class="in">Free tools by Cleanrow Studio. Everything runs in your browser; nothing you enter is uploaded. <a href="https://cleanrowstudio.gumroad.com">Templates &amp; tools store</a> · <a href="../about/">About &amp; privacy</a></div></footer>
+
+<script id="chord-core">
+var ChordCore = (function () {
+  var SHARP = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  var FLAT  = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+  var MIXED = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+  var MAJOR = ['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+  var MINOR = ['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
+  var BASE = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  var CHORD_RE = /^([A-G])([#b♯♭]?)((?:maj|min|m|M|dim|aug|sus|add|6\/9|[#b♯♭]?\d{1,2}|\+|-|°|ø|\(|\)|,)*)(?:\/([A-G])([#b♯♭]?))?$/;
+  var NEUTRAL = /^(\|+:?|:?\|+|\/+|-+|%|x\d+|\d+x|\(x?\d+x?\)|N\.?C\.?|\*+|\.+|>|~|\[[^\]]*\])$/i;
+
+  function mod(n) { return ((n % 12) + 12) % 12; }
+  function accVal(a) { return (a === '#' || a === '♯') ? 1 : (a === 'b' || a === '♭') ? -1 : 0; }
+
+  function parseChord(s) {
+    var m = CHORD_RE.exec(s);
+    if (!m) return null;
+    var q = m[3];
+    if ((q.match(/\(/g) || []).length !== (q.match(/\)/g) || []).length) return null;
+    return { root: mod(BASE[m[1]] + accVal(m[2])), qual: q, bass: m[4] ? mod(BASE[m[4]] + accVal(m[5])) : null };
+  }
+
+  // Split a token into wrapper + chord, e.g. "(G)" or "[D/F#]"; null if not a chord.
+  function splitToken(tok) {
+    if (parseChord(tok)) return { pre: '', core: tok, post: '' };
+    var m = /^([\[(])(.+?)([\])])$/.exec(tok);
+    if (m && parseChord(m[2])) return { pre: m[1], core: m[2], post: m[3] };
+    return null;
+  }
+
+  function spellingFor(pc, minor, pref) {
+    if (pref === 'sharp') return SHARP;
+    if (pref === 'flat') return FLAT;
+    if (minor && pc === 3) return FLAT; // Ebm
+    var maj = minor ? mod(pc + 3) : pc;
+    if (maj === 0) return MIXED;
+    return [1,3,5,8,10].indexOf(maj) >= 0 ? FLAT : SHARP;
+  }
+
+  function keyName(pc, minor, pref) {
+    var n = pref === 'sharp' ? SHARP[pc] : pref === 'flat' ? FLAT[pc] : (minor ? MINOR[pc] : MAJOR[pc]);
+    return n + (minor ? 'm' : '');
+  }
+
+  function transposeChord(core, n, spell) {
+    var p = parseChord(core);
+    if (!p) return core;
+    return spell[mod(p.root + n)] + p.qual + (p.bass !== null ? '/' + spell[mod(p.bass + n)] : '');
+  }
+
+  function isChordLine(line) {
+    var toks = line.match(/\S+/g) || [], chords = 0, words = 0;
+    for (var i = 0; i < toks.length; i++) {
+      var t = toks[i];
+      if (splitToken(t)) chords++;
+      else if (NEUTRAL.test(t) || /:$/.test(t)) { /* neutral */ }
+      else words++;
+    }
+    return chords > 0 && chords > words;
+  }
+
+  var BRACKET_RE = /\[([^\]\s]{1,16})\]/g;
+
+  function extractChords(text) {
+    var out = [];
+    text.split(/\r?\n/).forEach(function (line) {
+      if (isChordLine(line)) {
+        (line.match(/\S+/g) || []).forEach(function (t) { var s = splitToken(t); if (s) out.push(s.core); });
+      } else {
+        line.replace(BRACKET_RE, function (all, inner) { if (parseChord(inner)) out.push(inner); return all; });
+      }
+    });
+    return out;
+  }
+
+  function chordType(q) {
+    if (/^(m7b5|m7-5|ø)/.test(q) || /^dim|^°/.test(q)) return 'dim';
+    if (/^(maj|M)/.test(q)) return 'maj';
+    if (/^(m|min|-)/.test(q)) return 'min';
+    if (/^(aug|\+)/.test(q)) return 'aug';
+    return 'maj';
+  }
+
+  var DIATONIC = { 0: 'maj', 2: 'min', 4: 'min', 5: 'maj', 7: 'maj', 9: 'min', 11: 'dim' };
+
+  // Guess the key from a list of chord strings. Returns {pc, minor} or null.
+  function detectKey(chords) {
+    var ps = chords.map(parseChord).filter(Boolean);
+    if (!ps.length) return null;
+    var best = null;
+    for (var k = 0; k < 12; k++) {
+      var score = 0;
+      ps.forEach(function (p) {
+        var r = mod(p.root - k), t = chordType(p.qual);
+        if (DIATONIC[r] === t) score += 1;
+        else if (r === 10 && t === 'maj') score += 0.4;
+        else if (DIATONIC[r] && t !== 'aug' && t !== 'dim') score += 0.2;
+        if (r === 0 && t === 'maj') score += 0.3;
+        if (r === 9 && t === 'min') score += 0.15;
+      });
+      var f = ps[0], l = ps[ps.length - 1];
+      if (f.root === k && chordType(f.qual) === 'maj') score += 1;
+      if (f.root === mod(k + 9) && chordType(f.qual) === 'min') score += 1;
+      if (l.root === k && chordType(l.qual) === 'maj') score += 0.5;
+      if (l.root === mod(k + 9) && chordType(l.qual) === 'min') score += 0.5;
+      if (!best || score > best.score) best = { pc: k, score: score };
+    }
+    var f0 = ps[0], minorPc = mod(best.pc + 9);
+    var minor = (f0.root === minorPc && chordType(f0.qual) === 'min') ||
+                (f0.root !== best.pc && ps[ps.length - 1].root === minorPc && chordType(ps[ps.length - 1].qual) === 'min');
+    return minor ? { pc: minorPc, minor: true } : { pc: best.pc, minor: false };
+  }
+
+  function pad(n) { return n > 0 ? new Array(n + 1).join(' ') : ''; }
+
+  function transposeChordLine(line, n, spell) {
+    var out = '', re = /\S+/g, m;
+    while ((m = re.exec(line))) {
+      var t = m[0], col = m.index, s = splitToken(t);
+      var nt = s ? s.pre + transposeChord(s.core, n, spell) + s.post : t;
+      if (out.length < col) out += pad(col - out.length);
+      else if (out.length > 0) out += ' ';
+      out += nt;
+    }
+    return out;
+  }
+
+  // fromKey: {pc, minor} or null (auto-detect). pref: auto|sharp|flat
+  function transposeText(text, n, pref, fromKey) {
+    n = mod(n);
+    var chords = extractChords(text);
+    var key = fromKey || detectKey(chords);
+    var toKey = key ? { pc: mod(key.pc + n), minor: key.minor } : null;
+    var spell = toKey ? spellingFor(toKey.pc, toKey.minor, pref) : (pref === 'flat' ? FLAT : SHARP);
+    var lines = text.split(/\r?\n/).map(function (line) {
+      if (isChordLine(line)) return transposeChordLine(line, n, spell);
+      return line.replace(BRACKET_RE, function (all, inner) {
+        return parseChord(inner) ? '[' + transposeChord(inner, n, spell) + ']' : all;
+      });
+    });
+    return { text: lines.join('\n'), count: chords.length, fromKey: key, toKey: toKey };
+  }
+
+  // ---- Capo helpers ----
+  function family(q) {
+    if (/^(m7b5|ø|dim|°|aug|\+)/.test(q)) return 'other';
+    if (/^(maj7|M7|maj9|maj)/.test(q)) return 'maj7';
+    if (/^(m|min|-)/.test(q)) return /7|9|11/.test(q) ? 'm7' : 'm';
+    if (/^(7|9|11|13)/.test(q)) return '7';
+    if (/^sus2/.test(q)) return 'sus2';
+    if (/^sus/.test(q)) return 'sus4';
+    if (/^(add9|add2|2)/.test(q)) return 'add9';
+    if (/^6/.test(q)) return '6';
+    return '';
+  }
+  var OPEN = { '': [0,2,4,7,9], m: [9,4,2], '7': [9,11,0,2,4,7], m7: [9,4,2,11], maj7: [0,2,4,5,7,9],
+               sus2: [9,2], sus4: [9,2,4], add9: [0,7], '6': [9,0,2,4,7], other: [] };
+  var PARTIAL = { '': [5], m: [11], add9: [2], sus2: [4] };
+
+  function openScore(chord) {
+    var p = parseChord(chord);
+    if (!p) return 0;
+    var f = family(p.qual);
+    if ((OPEN[f] || []).indexOf(p.root) >= 0) return 1;
+    if ((PARTIAL[f] || []).indexOf(p.root) >= 0) return 0.5;
+    return 0;
+  }
+  function keyShapeScore(pc, minor) {
+    if (minor) return [9,4,2].indexOf(pc) >= 0 ? 1 : pc === 11 ? 0.5 : 0;
+    return [0,2,4,7,9].indexOf(pc) >= 0 ? 1 : pc === 5 ? 0.5 : 0;
+  }
+  function commonChords(pc, minor) {
+    // I IV V vi (major) or i iv v VI VII (minor), as chord strings in sharp spelling
+    if (minor) return [SHARP[pc] + 'm', SHARP[mod(pc + 5)] + 'm', SHARP[mod(pc + 7)] + 'm', SHARP[mod(pc + 8)], SHARP[mod(pc + 10)]];
+    return [SHARP[pc], SHARP[mod(pc + 5)], SHARP[mod(pc + 7)], SHARP[mod(pc + 9)] + 'm'];
+  }
+
+  // Returns rows for capo 0..maxCapo. If chords given, score by those; else by the key's shape.
+  function capoOptions(key, chords, maxCapo) {
+    maxCapo = maxCapo == null ? 9 : maxCapo;
+    var uniq = [], useChords = chords && chords.length;
+    (useChords ? chords : commonChords(key.pc, key.minor)).forEach(function (c) { if (uniq.indexOf(c) < 0) uniq.push(c); });
+    var rows = [];
+    for (var c = 0; c <= maxCapo; c++) {
+      var spc = mod(key.pc - c), spell = spellingFor(spc, key.minor, 'auto');
+      var shapes = uniq.map(function (ch) { return transposeChord(ch, -c, spell); });
+      var score;
+      if (useChords) score = shapes.reduce(function (a, s) { return a + openScore(s); }, 0) / shapes.length;
+      else score = keyShapeScore(spc, key.minor);
+      rows.push({ capo: c, shapeKey: keyName(spc, key.minor, 'auto'), shapePc: spc, shapes: shapes, score: score });
+    }
+    var max = Math.max.apply(null, rows.map(function (r) { return r.score; }));
+    rows.forEach(function (r) { r.best = max > 0 && r.score === max; });
+    return rows;
+  }
+
+  function soundingKey(shapePc, minor, capo) { return keyName(mod(shapePc + capo), minor, 'auto'); }
+
+  return { parseChord: parseChord, isChordLine: isChordLine, transposeChord: transposeChord,
+    transposeText: transposeText, extractChords: extractChords, detectKey: detectKey, keyName: keyName,
+    spellingFor: spellingFor, capoOptions: capoOptions, soundingKey: soundingKey, openScore: openScore,
+    SHARP: SHARP, FLAT: FLAT, MAJOR: MAJOR, MINOR: MINOR, mod: mod };
+})();
+</script>
+<script>
+(function () {
+  var C = ChordCore;
+  function $(id) { return document.getElementById(id); }
+  var src = $('src'), out = $('out'), fromKey = $('fromKey'), toKey = $('toKey'), semis = $('semis'), spell = $('spell');
+
+  var EXAMPLE = [
+    '[Verse]',
+    'G           D/F#          Em            C',
+    'Lanterns on the harbor wall are burning low and slow',
+    'G             D               C              D',
+    'Every little boat comes home, but I still need to know',
+    'Em           C               G             D',
+    'Where the morning carries you before the tide lets go',
+    'I\'ll be [C]waiting by the [D]window when the [G]ferry bells ring [G7]out'
+  ].join('\n');
+
+  function keyOptions(sel, withAuto) {
+    var h = withAuto ? '<option value="auto">Auto-detect</option>' : '';
+    h += '<optgroup label="Major">';
+    for (var i = 0; i < 12; i++) h += '<option value="' + i + ':0">' + C.MAJOR[i] + '</option>';
+    h += '</optgroup><optgroup label="Minor">';
+    for (var j = 0; j < 12; j++) h += '<option value="' + j + ':1">' + C.MINOR[j] + 'm</option>';
+    sel.innerHTML = h + '</optgroup>';
+  }
+  function parseKeyVal(v) { if (!v || v === 'auto' || v === 'none') return null; var a = v.split(':'); return { pc: +a[0], minor: a[1] === '1' }; }
+  function keyVal(k) { return k.pc + ':' + (k.minor ? 1 : 0); }
+
+  keyOptions(fromKey, true);
+  function fillToKey(minor) {
+    var cur = toKey.value, h = '<option value="none">—</option>';
+    for (var i = 0; i < 12; i++) h += '<option value="' + i + '">' + (minor ? C.MINOR[i] + 'm' : C.MAJOR[i]) + '</option>';
+    toKey.innerHTML = h; toKey.value = cur && toKey.querySelector('option[value="' + cur + '"]') ? cur : 'none';
+  }
+  fillToKey(false);
+
+  function currentFromKey() {
+    var k = parseKeyVal(fromKey.value);
+    return k || C.detectKey(C.extractChords(src.value));
+  }
+  function getSemis() { var n = parseInt(semis.value, 10); return isNaN(n) ? 0 : Math.max(-11, Math.min(11, n)); }
+
+  function render() {
+    var n = getSemis(), fk = parseKeyVal(fromKey.value);
+    var r = C.transposeText(src.value, n, spell.value, fk);
+    out.value = r.text;
+    var st = $('tStatus');
+    if (!src.value.trim()) { st.textContent = 'Paste chords above or load the example.'; fillToKey(false); return; }
+    if (!r.count) { st.innerHTML = '<span class="err">No chords found. Put chords on their own line or in [brackets].</span>'; return; }
+    fillToKey(r.fromKey ? r.fromKey.minor : false);
+    if (r.toKey && toKey.value !== 'none' && +toKey.value !== r.toKey.pc) toKey.value = 'none';
+    var msg = r.count + ' chord' + (r.count === 1 ? '' : 's') + ' found';
+    if (r.fromKey) {
+      msg += '. Key: ' + C.keyName(r.fromKey.pc, r.fromKey.minor, 'auto') + (fk ? '' : ' (detected)') +
+        ' → ' + C.keyName(r.toKey.pc, r.toKey.minor, spell.value === 'auto' ? 'auto' : spell.value);
+    }
+    msg += ' (' + (n > 0 ? '+' : '') + n + ' semitone' + (Math.abs(n) === 1 ? '' : 's') + ').';
+    st.textContent = msg;
+  }
+
+  function setSemis(n) { n = ((n + 11) % 23 + 23) % 23 - 11; semis.value = n; toKey.value = 'none'; render(); }
+  $('up').addEventListener('click', function () { setSemis(getSemis() + 1); });
+  $('down').addEventListener('click', function () { setSemis(getSemis() - 1); });
+  semis.addEventListener('input', function () { toKey.value = 'none'; render(); });
+  [src, fromKey, spell].forEach(function (el) { el.addEventListener('input', render); el.addEventListener('change', render); });
+  toKey.addEventListener('change', function () {
+    if (toKey.value === 'none') return;
+    var fk = currentFromKey();
+    if (!fk) { $('tStatus').textContent = 'Add some chords or choose the original key first.'; toKey.value = 'none'; return; }
+    var d = C.mod(+toKey.value - fk.pc); if (d > 6) d -= 12;
+    var keep = toKey.value; semis.value = d; render(); toKey.value = keep;
+  });
+  $('example').addEventListener('click', function () { src.value = EXAMPLE; fromKey.value = 'auto'; render(); src.focus(); });
+  $('clear').addEventListener('click', function () { src.value = ''; semis.value = 0; render(); src.focus(); });
+
+  $('copy').addEventListener('click', function () {
+    var msg = $('copyMsg');
+    function done() { msg.textContent = 'Copied.'; setTimeout(function () { msg.textContent = ''; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(done, function () { out.select(); document.execCommand('copy'); done(); });
+    } else { out.select(); document.execCommand('copy'); done(); }
+  });
+  $('dl').addEventListener('click', function () {
+    var r = C.transposeText(src.value, getSemis(), spell.value, parseKeyVal(fromKey.value));
+    var name = 'chords' + (r.toKey ? '-' + C.keyName(r.toKey.pc, r.toKey.minor, spell.value).replace('#', 'sharp') : '') + '.txt';
+    var blob = new Blob([out.value], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+
+  // ---- Capo finder ----
+  var cKey = $('cKey'), cChords = $('cChords');
+  keyOptions(cKey, false); cKey.value = '10:0';
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderCapo() {
+    var chords = C.extractChords(cChords.value.replace(/,/g, ' ')), key, st = $('cStatus');
+    if (chords.length) {
+      key = C.detectKey(chords);
+      cKey.value = keyVal(key);
+      st.textContent = chords.length + ' chords read; song key looks like ' + C.keyName(key.pc, key.minor, 'auto') + '. Fit = share of chords that are open shapes.';
+    } else {
+      key = parseKeyVal(cKey.value);
+      st.textContent = cChords.value.trim() ? 'No chords recognised; using the selected key.' : 'Showing the main chords of ' + C.keyName(key.pc, key.minor, 'auto') + '.';
+    }
+    var rows = C.capoOptions(key, chords.length ? chords : null, 9), h = '';
+    rows.forEach(function (r) {
+      var fit = chords.length ? Math.round(r.score * 100) + '% open' : (r.score === 1 ? 'Open shapes' : r.score > 0 ? 'Some barre chords' : 'Mostly barre chords');
+      h += '<tr' + (r.best ? ' class="best"' : '') + '><td>' + (r.capo === 0 ? 'No capo' : r.capo) + '</td><td>' + esc(r.shapeKey) +
+        (r.best ? '<span class="tag">Best</span>' : '') + '</td><td class="shapes">' + esc(r.shapes.join('  ')) + '</td><td>' + fit + '</td></tr>';
+    });
+    $('capoTable').tBodies[0].innerHTML = h;
+  }
+  cKey.addEventListener('change', function () { cChords.value = ''; renderCapo(); });
+  cChords.addEventListener('input', renderCapo);
+  $('toCapo').addEventListener('click', function () {
+    var ch = C.extractChords(out.value || src.value);
+    cChords.value = ch.join(' '); renderCapo(); cChords.focus();
+    cChords.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---- Reverse ----
+  var rShape = $('rShape'), rCapo = $('rCapo');
+  keyOptions(rShape, false); rShape.value = '7:0';
+  var ro = ''; for (var i = 0; i <= 11; i++) ro += '<option value="' + i + '">' + (i === 0 ? '0 (no capo)' : i) + '</option>';
+  rCapo.innerHTML = ro; rCapo.value = '3';
+  function renderReverse() {
+    var k = parseKeyVal(rShape.value), c = +rCapo.value;
+    $('rOut').innerHTML = 'Shapes in <strong>' + C.keyName(k.pc, k.minor, 'auto') + '</strong> with capo ' + c +
+      ' sound in <strong>' + C.soundingKey(k.pc, k.minor, c) + '</strong>.';
+  }
+  rShape.addEventListener('change', renderReverse); rCapo.addEventListener('change', renderReverse);
+
+  // ---- Chart ----
+  function renderChart() {
+    var shapes = [[0,0],[9,0],[7,0],[4,0],[2,0],[5,0],[9,1],[4,1],[2,1]], maxC = 9;
+    var head = '<tr><th scope="col">Shape</th>';
+    for (var c = 1; c <= maxC; c++) head += '<th scope="col">Capo ' + c + '</th>';
+    $('chart').tHead.innerHTML = head + '</tr>';
+    var body = '';
+    shapes.forEach(function (s) {
+      body += '<tr><th scope="row">' + C.keyName(s[0], !!s[1], 'auto') + '</th>';
+      for (var c = 1; c <= maxC; c++) body += '<td>' + C.soundingKey(s[0], !!s[1], c) + '</td>';
+      body += '</tr>';
+    });
+    $('chart').tBodies[0].innerHTML = body;
+  }
+  $('printChart').addEventListener('click', function () {
+    document.body.classList.add('print-chart'); window.print();
+    setTimeout(function () { document.body.classList.remove('print-chart'); }, 500);
+  });
+  window.addEventListener('afterprint', function () { document.body.classList.remove('print-chart'); });
+
+  render(); renderCapo(); renderReverse(); renderChart();
+})();
+</script>
+</body>
+</html>
