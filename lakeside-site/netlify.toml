@@ -2,3 +2,7 @@
   for = "/examples/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/samples/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
