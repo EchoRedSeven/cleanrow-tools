@@ -42,7 +42,7 @@ def build(spec):
     if spec.get("example"):
         banner = f'Example design by <a href="../../">Lakeside Sites</a>. {e(name)} is a made-up business and the phone number is fictional.'
     else:
-        banner = f'Sample design made by Lakeside Sites for {e(name)}. Not the official website, and not affiliated with the business. <a href="mailto:claudekorb@gmail.com">Questions?</a>'
+        banner = f'Sample design made by Lakeside Sites for {e(name)}. Not the official website, and not affiliated with the business.'
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
