@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hearthside Bakery &amp; Cafe | Bakery and coffee (sample design)</title>
+<style>
+:root{--a:#b91c1c;--b:#27150f;--soft:#fef2f2}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1f2328;line-height:1.6;background:#fff}
+.demo{background:#111;color:#fff;font:13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px}
+.demo a{color:#9ee}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;z-index:5}
+.in{max-width:1040px;margin:0 auto;padding:0 20px}
+header .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.15rem;color:var(--b);text-decoration:none}
+.logo svg{width:30px;height:30px;stroke:var(--a);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a{margin-left:18px;color:#444;text-decoration:none;font-size:.95rem}
+@media(max-width:640px){nav{display:none}}
+.hero{background:linear-gradient(135deg,var(--b),color-mix(in srgb,var(--b) 70%,var(--a)));color:#fff;padding:84px 0 76px;position:relative;overflow:hidden}
+.hero:after{z-index:0;content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--a);opacity:.25}
+.herogrid{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;position:relative;z-index:1}.art svg{width:100%;height:auto;display:block}@media(max-width:760px){.herogrid{grid-template-columns:1fr}.art{max-width:300px}}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 14px;max-width:720px}
+.hero p{font-size:1.15rem;max-width:620px;opacity:.92;margin:0 0 26px}
+.btn{display:inline-block;background:var(--a);color:#fff;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;margin:0 10px 10px 0;font-family:system-ui,sans-serif}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.7)}
+section{padding:64px 0}h2{font-size:1.9rem;margin:0 0 8px;color:var(--b)}.sub{color:#5b636b;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.svc{background:var(--soft);border-radius:12px;padding:22px;border-top:4px solid var(--a)}.svc h3{margin:0 0 6px;color:var(--b)}.svc p{margin:0;color:#444}
+.alt{background:#fafafa}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+ul.why{padding:0;list-style:none}ul.why li{padding:8px 0 8px 30px;position:relative}
+ul.why li:before{content:"✓";position:absolute;left:0;color:var(--a);font-weight:700}
+table{border-collapse:collapse;width:100%}td{padding:8px 0;border-bottom:1px solid #eee}td:last-child{text-align:right}
+.map{width:100%;height:300px;border:0;border-radius:12px;margin-top:16px}
+.cta{background:var(--a);color:#fff;text-align:center}.cta h2{color:#fff}.cta .btn{background:#fff;color:var(--a)}
+footer{background:var(--b);color:#cfd3d6;padding:28px 0;font-size:.9rem}
+</style></head><body>
+<div class="demo">Example design by <a href="../../">Lakeside Sites</a>. Hearthside Bakery &amp; Cafe is a made-up business and the phone number is fictional.</div>
+<header><div class="in"><a class="logo" href="#"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/></svg>Hearthside Bakery &amp; Cafe</a>
+<nav><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Hours &amp; location</a></nav></div></header>
+<div class="hero"><div class="in herogrid"><div><h1>Fresh bread, good coffee, every morning</h1><p>Sourdough, pastries and breakfast sandwiches baked in-house, plus espresso from a local roaster.</p><a class="btn" href="tel:5175550187">Call (517) 555-0187</a></div><div class="art"><svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="250" rx="150" ry="22" fill="#000" opacity=".18"/><path d="M110 130 h130 v70 a45 45 0 0 1-45 45 h-40 a45 45 0 0 1-45-45z" fill="#fff"/><path d="M240 150 h20 a25 25 0 0 1 0 50 h-22" fill="none" stroke="#fff" stroke-width="12"/><path d="M140 110 q-10-20 5-40 M175 110 q-10-25 5-50 M210 110 q-10-20 5-40" stroke="#fecaca" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="315" cy="230" rx="55" ry="26" fill="#f59e0b"/><path d="M280 222 q35-22 70 0" stroke="#b45309" stroke-width="5" fill="none"/></svg></div></div></div>
+<section id="services"><div class="in"><h2>On the menu</h2><p class="sub"></p><div class="grid"><div class="svc"><h3>Bakery</h3><p>Sourdough, croissants, scones and seasonal pies.</p></div><div class="svc"><h3>Breakfast &amp; lunch</h3><p>Sandwiches, soups and salads until 2 PM.</p></div><div class="svc"><h3>Coffee bar</h3><p>Espresso drinks, drip and tea.</p></div><div class="svc"><h3>Catering</h3><p>Pastry trays and boxed lunches for offices.</p></div></div></div></section>
+<section id="about" class="alt"><div class="in two"><div><h2>About Hearthside Bakery &amp; Cafe</h2><p>A neighborhood bakery where regulars get greeted by name.</p></div>
+<div><h2 style="font-size:1.3rem">Why folks choose us</h2><ul class="why"><li>Baked fresh daily</li><li>Order ahead for pickup</li><li>Cozy seating and free Wi-Fi</li></ul></div></div></section>
+<section id="visit"><div class="in two"><div><h2>Hours &amp; location</h2><p class="sub"></p><table><tr><td>Tue–Fri</td><td>7 AM – 3 PM</td></tr><tr><td>Sat–Sun</td><td>8 AM – 2 PM</td></tr><tr><td>Mon</td><td>Closed</td></tr></table></div>
+<div></div></div></section>
+<section class="cta"><div class="in"><h2>Order ahead for pickup</h2><p>Call us and we&#x27;ll have it boxed and ready.</p><a class="btn" href="tel:5175550187">Call (517) 555-0187</a></div></section>
+<footer><div class="in">© Hearthside Bakery &amp; Cafe · East Lansing, MI · (517) 555-0187</div></footer>
+</body></html>
