@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lakeside Sites | Websites for East Lansing small businesses</title>
 <meta name="description" content="Simple, fast websites for East Lansing and Lansing-area small businesses. We build a free sample of your site first, then finish it for a flat $500. No calls, no contracts.">
@@ -138,10 +139,41 @@ footer{background:#072832;color:#9fc1c8;padding:34px 0;font-size:.92rem}
 footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{color:#fff}
 .mcta{display:none}
 @media(max-width:640px){nav .btn{display:none}.brand{white-space:nowrap}.mcta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:9}.mcta .btn{width:100%;justify-content:center}body{padding-bottom:74px}}
+
+/* motion */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in-view{opacity:1;transform:none}
+.hero .grid>div:first-child>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .grid>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .grid>div:first-child>*:nth-child(3){animation-delay:.16s}
+.hero .grid>div:first-child>*:nth-child(4){animation-delay:.24s}.hero .grid>div:first-child>*:nth-child(5){animation-delay:.3s}.hero .grid>div:first-child>*:nth-child(6){animation-delay:.36s}
+.devices{animation:float-in 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
+.laptop,.phone{will-change:transform;transition:transform .2s linear}
+.phone{animation:bob 6s 1.4s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes float-in{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hero:before{content:"";position:absolute;inset:-20%;background:radial-gradient(600px 300px at 20% 30%,rgba(47,163,181,.25),transparent 70%),radial-gradient(500px 260px at 80% 70%,rgba(246,181,74,.15),transparent 70%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate3d(4%,3%,0) rotate(3deg)}}
+.waves path{animation:wave 9s ease-in-out infinite alternate}.waves path+path{animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes wave{to{transform:translateX(-40px)}}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover:after{left:120%}
+.tile{transform-style:preserve-3d;will-change:transform}
+.tile .browser img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .browser img{transform:scale(1.04)}
+.f,.step,.price,.cbox{transition:transform .25s,box-shadow .25s,border-color .25s}
+.f:hover,.step:hover,.cbox:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(14,74,92,.10)}
+.price:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(14,74,92,.14)}
+.f svg{transition:transform .3s}.f:hover svg{transform:scale(1.12) rotate(-4deg)}
+header{transition:box-shadow .3s,background .3s}header.scrolled{box-shadow:0 6px 24px rgba(10,53,66,.08)}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lake),var(--sun));z-index:30}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}.hero .grid>div:first-child>*,.devices,.phone,.hero:before,.waves path{animation:none}.laptop,.phone{transform:none!important}.btn:after{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 <header><div class="in">
 <a class="brand" href="#top" aria-label="Lakeside Sites home"><img src="logo.svg" alt="" width="38" height="38">Lakeside Sites</a>
 <nav aria-label="Main"><a href="#how">How it works</a><a href="#work">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn sm" href="#contact">Get a free sample</a></nav>
@@ -167,100 +199,100 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}fo
 </section>
 
 <section id="why"><div class="in">
-<span class="eyebrow">Why bother with a website?</span>
-<h2>Customers look you up before they call</h2>
-<p class="sub">A Google listing or a Facebook page is a start. A website of your own is where people decide you're the real deal.</p>
+<span class="eyebrow reveal">Why bother with a website?</span>
+<h2 class="reveal">Customers look you up before they call</h2>
+<p class="sub reveal">A Google listing or a Facebook page is a start. A website of your own is where people decide you're the real deal.</p>
 <div class="compare">
-<div class="cbox bad"><h3>Without a website</h3><ul><li>Customers only see a pin on a map and a few photos</li><li>Your services and prices are hard to find</li><li>Competitors with websites look more established</li><li>Facebook decides who sees your posts</li></ul></div>
-<div class="cbox good"><h3>With a Lakeside site</h3><ul><li>A clean page that says exactly what you do</li><li>One tap to call you or get directions</li><li>Hours, services and photos all in one place</li><li>Your own web address, like yourbusiness.com</li></ul></div>
+<div class="reveal cbox bad"><h3>Without a website</h3><ul><li>Customers only see a pin on a map and a few photos</li><li>Your services and prices are hard to find</li><li>Competitors with websites look more established</li><li>Facebook decides who sees your posts</li></ul></div>
+<div class="reveal cbox good"><h3>With a Lakeside site</h3><ul><li>A clean page that says exactly what you do</li><li>One tap to call you or get directions</li><li>Hours, services and photos all in one place</li><li>Your own web address, like yourbusiness.com</li></ul></div>
 </div>
 </div></section>
 
 <section id="how" style="background:var(--mist)"><div class="in">
-<span class="eyebrow">How it works</span>
-<h2>Four easy steps, all by email</h2>
-<p class="sub">No meetings, no tech homework. Reply whenever it suits you.</p>
+<span class="eyebrow reveal">How it works</span>
+<h2 class="reveal">Four easy steps, all by email</h2>
+<p class="sub reveal">No meetings, no tech homework. Reply whenever it suits you.</p>
 <div class="steps">
-<div class="step"><h3>We build a free sample</h3><p>Using your public listing: your services, hours, phone and map.</p><span class="tag">Free</span></div>
-<div class="step"><h3>You take a look</h3><p>Open the link on your phone. Tell us what you'd change.</p><span class="tag">No obligation</span></div>
-<div class="step"><h3>We finish it</h3><p>Your photos, your words, plus one full round of changes.</p><span class="tag">A few days</span></div>
-<div class="step"><h3>It goes live</h3><p>On your own web address, in your name. You pay once you're happy.</p><span class="tag">Yours to keep</span></div>
+<div class="reveal step"><h3>We build a free sample</h3><p>Using your public listing: your services, hours, phone and map.</p><span class="tag">Free</span></div>
+<div class="reveal step"><h3>You take a look</h3><p>Open the link on your phone. Tell us what you'd change.</p><span class="tag">No obligation</span></div>
+<div class="reveal step"><h3>We finish it</h3><p>Your photos, your words, plus one full round of changes.</p><span class="tag">A few days</span></div>
+<div class="reveal step"><h3>It goes live</h3><p>On your own web address, in your name. You pay once you're happy.</p><span class="tag">Yours to keep</span></div>
 </div>
 </div></section>
 
 <section id="work" class="work"><div class="in">
-<span class="eyebrow">Example designs</span>
-<h2>Built for the way local customers search</h2>
-<p class="sub">Every site is fast, works great on phones, and puts your phone number one tap away. Open an example to try it.</p>
+<span class="eyebrow reveal">Example designs</span>
+<h2 class="reveal">Built for the way local customers search</h2>
+<p class="sub reveal">Every site is fast, works great on phones, and puts your phone number one tap away. Open an example to try it.</p>
 <div class="gallery">
-<a class="tile" href="examples/cafe/"><div class="browser"><div class="dots"><i></i><i></i><i></i></div><img src="img/cafe-desktop.jpg" alt="Example bakery and cafe website" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>Bakery &amp; cafe</b><br><span>Menu, order-ahead, hours</span></div><span class="go">View →</span></div></a>
-<a class="tile" href="examples/lawn/"><div class="browser"><div class="dots"><i></i><i></i><i></i></div><img src="img/lawn-desktop.jpg" alt="Example lawn and snow service website" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>Lawn &amp; snow service</b><br><span>Service area, free estimates</span></div><span class="go">View →</span></div></a>
-<a class="tile" href="examples/salon/"><div class="browser"><div class="dots"><i></i><i></i><i></i></div><img src="img/salon-desktop.jpg" alt="Example hair salon website" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>Hair salon</b><br><span>Services, booking by text</span></div><span class="go">View →</span></div></a>
-<a class="tile" href="examples/auto/"><div class="browser"><div class="dots"><i></i><i></i><i></i></div><img src="img/auto-desktop.jpg" alt="Example auto repair shop website" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>Auto repair shop</b><br><span>Services, scheduling</span></div><span class="go">View →</span></div></a>
+<a class="reveal tile" href="examples/cafe/"><div class="browser"><div class="dots"><i></i><i></i><i></i></div><img src="img/cafe-desktop.jpg" alt="Example bakery and cafe website" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>Bakery &amp; cafe</b><br><span>Menu, order-ahead, hours</span></div><span class="go">View →</span></div></a>
+<a class="reveal tile" href="examples/lawn/"><div class="browser"><div class="dots"><i></i><i></i><i></i></div><img src="img/lawn-desktop.jpg" alt="Example lawn and snow service website" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>Lawn &amp; snow service</b><br><span>Service area, free estimates</span></div><span class="go">View →</span></div></a>
+<a class="reveal tile" href="examples/salon/"><div class="browser"><div class="dots"><i></i><i></i><i></i></div><img src="img/salon-desktop.jpg" alt="Example hair salon website" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>Hair salon</b><br><span>Services, booking by text</span></div><span class="go">View →</span></div></a>
+<a class="reveal tile" href="examples/auto/"><div class="browser"><div class="dots"><i></i><i></i><i></i></div><img src="img/auto-desktop.jpg" alt="Example auto repair shop website" loading="lazy" width="1280" height="800"></div><div class="meta"><div><b>Auto repair shop</b><br><span>Services, scheduling</span></div><span class="go">View →</span></div></a>
 </div>
 <p class="note">These are example designs for made-up businesses, so you can see the style. Your site is built around your business, with your own photos.</p>
 </div></section>
 
 <section id="included"><div class="in">
-<span class="eyebrow">What's included</span>
-<h2>Everything a local business needs</h2>
-<p class="sub">No upsells and no add-ons you don't need.</p>
+<span class="eyebrow reveal">What's included</span>
+<h2 class="reveal">Everything a local business needs</h2>
+<p class="sub reveal">No upsells and no add-ons you don't need.</p>
 <div class="feat">
-<div class="f"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Made for phones</h3><p>Most local searches happen on a phone, so we design for phones first.</p></div>
-<div class="f"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><h3>Tap to call</h3><p>Your number is always one tap away, plus directions straight to your door.</p></div>
-<div class="f"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><h3>Search-ready</h3><p>Clean code, page titles and business details set up so Google understands your site.</p></div>
-<div class="f"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>Fast loading</h3><p>Lightweight pages that open quickly, even on a weak signal.</p></div>
-<div class="f"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3>Secure (https)</h3><p>The padlock in the address bar comes standard, at no extra cost.</p></div>
-<div class="f"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><h3>You own it</h3><p>Your web address and hosting are in your name. No lock-in, ever.</p></div>
+<div class="reveal f"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Made for phones</h3><p>Most local searches happen on a phone, so we design for phones first.</p></div>
+<div class="reveal f"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><h3>Tap to call</h3><p>Your number is always one tap away, plus directions straight to your door.</p></div>
+<div class="reveal f"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><h3>Search-ready</h3><p>Clean code, page titles and business details set up so Google understands your site.</p></div>
+<div class="reveal f"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>Fast loading</h3><p>Lightweight pages that open quickly, even on a weak signal.</p></div>
+<div class="reveal f"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3>Secure (https)</h3><p>The padlock in the address bar comes standard, at no extra cost.</p></div>
+<div class="reveal f"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><h3>You own it</h3><p>Your web address and hosting are in your name. No lock-in, ever.</p></div>
 </div>
 </div></section>
 
 <section id="pricing" style="background:var(--mist)"><div class="in">
-<span class="eyebrow">Pricing</span>
-<h2>One flat price. Pay when you're happy.</h2>
-<p class="sub">No deposits, no contracts, no monthly fees unless you want help later.</p>
-<div class="prices">
-<div class="price"><h3>One-page site</h3><div class="amt">$500</div><div class="once">one time</div><ul><li>Everything on one clean page</li><li>Tap-to-call, map and hours</li><li>Looks great on every phone</li><li>Set up on your own web address</li><li>One full round of changes</li></ul><a class="btn sm" href="#contact">Start with a free sample</a></div>
-<div class="price pop"><span class="badge">Most popular</span><h3>Up to 5 pages</h3><div class="amt">$750</div><div class="once">one time</div><ul><li>Pages for services, about, photos and contact</li><li>Contact form that emails you</li><li>Room for menus, price lists or galleries</li><li>Everything in the one-page site</li></ul><a class="btn" href="#contact">Start with a free sample</a></div>
-<div class="price"><h3>Care plan</h3><div class="amt">$20<small>/month</small></div><div class="once">optional, cancel anytime</div><ul><li>We update hours, prices, text and photos</li><li>Up to 30 minutes of changes a month</li><li>Just email us what to change</li></ul><a class="btn sm" href="#contact">Ask about it</a></div>
+<span class="eyebrow reveal">Pricing</span>
+<h2 class="reveal">One flat price. Pay when you're happy.</h2>
+<p class="sub reveal">No deposits, no contracts, no monthly fees unless you want help later.</p>
+<div class="reveal prices">
+<div class="reveal price"><h3>One-page site</h3><div class="amt">$500</div><div class="once">one time</div><ul><li>Everything on one clean page</li><li>Tap-to-call, map and hours</li><li>Looks great on every phone</li><li>Set up on your own web address</li><li>One full round of changes</li></ul><a class="btn sm" href="#contact">Start with a free sample</a></div>
+<div class="reveal price pop"><span class="badge">Most popular</span><h3>Up to 5 pages</h3><div class="amt">$750</div><div class="once">one time</div><ul><li>Pages for services, about, photos and contact</li><li>Contact form that emails you</li><li>Room for menus, price lists or galleries</li><li>Everything in the one-page site</li></ul><a class="btn" href="#contact">Start with a free sample</a></div>
+<div class="reveal price"><h3>Care plan</h3><div class="amt">$20<small>/month</small></div><div class="once">optional, cancel anytime</div><ul><li>We update hours, prices, text and photos</li><li>Up to 30 minutes of changes a month</li><li>Just email us what to change</li></ul><a class="btn sm" href="#contact">Ask about it</a></div>
 </div>
-<div class="ref"><div class="big">$200</div><div><h3>Know another business that needs a website?</h3><p>Send them our way. If they get a site from us, we'll take $200 off your price, or send you $200 back if you've already paid.</p></div></div>
+<div class="reveal ref"><div class="big">$200</div><div><h3>Know another business that needs a website?</h3><p>Send them our way. If they get a site from us, we'll take $200 off your price, or send you $200 back if you've already paid.</p></div></div>
 <p class="fine">Your web address (like yourbusiness.com) costs about $12 a year, paid directly to the registrar in your name. Hosting for a small site like this is free.</p>
 </div></section>
 
 <section class="about" id="about"><div class="in grid">
 <div>
 <span class="eyebrow" style="color:#8fd3de">About us</span>
-<h2>A small studio for small businesses</h2>
+<h2 class="reveal">A small studio for small businesses</h2>
 <p>Lakeside Sites is a small web studio based in East Lansing. We make simple, honest websites for the shops, crews and restaurants that keep our area running, and we keep prices flat so there are never surprises.</p>
-<p>We use modern tools, including AI, to work quickly and keep costs down. Every site is checked by hand before you see it.</p>
+<p>Every site starts with real thought about your business: who your customers are, what they need to find, and how to make you look your best. Modern tools, including AI, help us get it to you quickly. Then we refine every detail against a detailed quality checklist until it's right.</p>
 <div class="pill"><span>East Lansing</span><span>Lansing</span><span>Okemos</span><span>Haslett</span><span>Williamston</span><span>DeWitt</span></div>
 </div>
-<div class="map-art" aria-hidden="true"><svg viewBox="0 0 420 320"><rect width="420" height="320" rx="24" fill="#0e4a5c"/><path d="M0 210 C80 180 140 240 220 205 S360 170 420 200 V320 H0Z" fill="#2fa3b5" opacity=".55"/><path d="M0 245 C90 215 150 270 230 240 S360 210 420 235 V320 H0Z" fill="#2fa3b5"/><circle cx="320" cy="80" r="38" fill="#f6b54a"/><g fill="none" stroke="#bfeaf0" stroke-width="2" opacity=".35"><path d="M40 60h340M40 110h340M40 160h340M110 30v170M210 30v170M300 30v170"/></g><g><path d="M210 150c0-22 36-22 36 0 0 18-18 34-18 34s-18-16-18-34z" fill="#f6b54a"/><circle cx="228" cy="150" r="6" fill="#0e4a5c"/></g></svg></div>
+<div class="reveal map-art" aria-hidden="true"><svg viewBox="0 0 420 320"><rect width="420" height="320" rx="24" fill="#0e4a5c"/><path d="M0 210 C80 180 140 240 220 205 S360 170 420 200 V320 H0Z" fill="#2fa3b5" opacity=".55"/><path d="M0 245 C90 215 150 270 230 240 S360 210 420 235 V320 H0Z" fill="#2fa3b5"/><circle cx="320" cy="80" r="38" fill="#f6b54a"/><g fill="none" stroke="#bfeaf0" stroke-width="2" opacity=".35"><path d="M40 60h340M40 110h340M40 160h340M110 30v170M210 30v170M300 30v170"/></g><g><path d="M210 150c0-22 36-22 36 0 0 18-18 34-18 34s-18-16-18-34z" fill="#f6b54a"/><circle cx="228" cy="150" r="6" fill="#0e4a5c"/></g></svg></div>
 </div></section>
 
 <section id="faq"><div class="in faq">
-<span class="eyebrow">Questions</span>
-<h2>Good questions, straight answers</h2>
-<details><summary>Is the sample really free?</summary><p>Yes. We build it, send you the link, and if it isn't for you, that's the end of it. No pressure and no follow-up beyond one friendly check-in.</p></details>
-<details><summary>Do we need to talk on the phone or meet?</summary><p>No. Everything works by email, so you can reply on your own schedule.</p></details>
-<details><summary>When do I pay?</summary><p>Once you've approved the finished site, before it goes live on your web address. We send a simple invoice you can pay by card.</p></details>
-<details><summary>Who owns the website?</summary><p>You do. Your web address is registered in your name, and the site lives in a free hosting account in your name. If you ever want to move it, it's yours to take.</p></details>
-<details><summary>How long does it take?</summary><p>The sample is usually ready in a couple of business days. Once you send photos and changes, the finished site usually takes a few more days.</p></details>
-<details><summary>What do I need to send you?</summary><p>A few photos if you have them (phone photos are fine), and anything you'd like to say about your business. We handle the rest.</p></details>
-<details><summary>Can you change things later?</summary><p>Yes. The care plan covers regular updates for $20 a month, or just ask for a one-off change.</p></details>
-<details><summary>Do you use AI?</summary><p>Yes. We use AI tools to help design and build sites, which is how we keep prices low. A person reviews every site before you see it.</p></details>
+<span class="eyebrow reveal">Questions</span>
+<h2 class="reveal">Good questions, straight answers</h2>
+<details class="reveal"><summary>Is the sample really free?</summary><p>Yes. We build it, send you the link, and if it isn't for you, that's the end of it. No pressure and no follow-up beyond one friendly check-in.</p></details>
+<details class="reveal"><summary>Do we need to talk on the phone or meet?</summary><p>No. Everything works by email, so you can reply on your own schedule.</p></details>
+<details class="reveal"><summary>When do I pay?</summary><p>Once you've approved the finished site, before it goes live on your web address. We send a simple invoice you can pay by card.</p></details>
+<details class="reveal"><summary>Who owns the website?</summary><p>You do. Your web address is registered in your name, and the site lives in a free hosting account in your name. If you ever want to move it, it's yours to take.</p></details>
+<details class="reveal"><summary>How long does it take?</summary><p>The sample is usually ready in a couple of business days. Once you send photos and changes, the finished site usually takes a few more days.</p></details>
+<details class="reveal"><summary>What do I need to send you?</summary><p>A few photos if you have them (phone photos are fine), and anything you'd like to say about your business. We handle the rest.</p></details>
+<details class="reveal"><summary>Can you change things later?</summary><p>Yes. The care plan covers regular updates for $20 a month, or just ask for a one-off change.</p></details>
+<details class="reveal"><summary>How do you keep prices this low?</summary><p>We use modern tools, including AI, for the routine parts of the build. That frees our time for what matters most: the design choices, the wording and the small details that make your site feel like yours. Every site is reviewed against a detailed quality checklist before you see it.</p></details>
 </div></section>
 
 <section class="contact" id="contact"><div class="in grid">
 <div>
 <span class="eyebrow" style="color:#bfeaf0">Free sample</span>
-<h2>See your new website, free</h2>
-<p class="sub">Tell us your business name and we'll build a sample and email you the link. It's free and there's no obligation.</p>
+<h2 class="reveal">See your new website, free</h2>
+<p class="sub reveal">Tell us your business name and we'll build a sample and email you the link. It's free and there's no obligation.</p>
 <ol><li>Fill in the form (it takes about 30 seconds)</li><li>We build your sample, usually within 2 business days</li><li>You decide if you'd like to keep it</li></ol>
 <p style="margin-top:22px">Prefer email? Write to <a style="color:#fff;font-weight:700" href="mailto:lakesidesites@proton.me">lakesidesites@proton.me</a></p>
 </div>
-<form name="sample-request" method="POST" data-netlify="true" netlify-honeypot="company_url" action="thanks.html">
+<form class="reveal" name="sample-request" method="POST" data-netlify="true" netlify-honeypot="company_url" action="thanks.html">
 <input type="hidden" name="form-name" value="sample-request">
 <p hidden><label>Leave this blank <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
 <div><label for="f-biz">Business name</label><input id="f-biz" name="business" required autocomplete="organization"></div>
@@ -275,5 +307,27 @@ footer .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}fo
 
 <footer><div class="in"><span>© 2026 Lakeside Sites · Websites for East Lansing and Lansing-area small businesses</span><a href="mailto:lakesidesites@proton.me">lakesidesites@proton.me</a></div></footer>
 <div class="mcta"><a class="btn" href="#contact">Get my free sample</a></div>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in-view')});}
+else{
+ var groups=new Map();
+ els.forEach(function(e){var p=e.parentElement;var i=groups.get(p)||0;e.style.setProperty('--d',(Math.min(i,5)*0.08)+'s');groups.set(p,i+1);});
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in-view');io.unobserve(x.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+ els.forEach(function(e){io.observe(e)});
+}
+var header=document.querySelector('header'),bar=document.querySelector('.progress'),lap=document.querySelector('.laptop'),ph=document.querySelector('.phone'),ticking=false;
+function onScroll(){var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ header.classList.toggle('scrolled',y>8); bar.style.transform='scaleX('+(h>0?y/h:0)+')';
+ if(!reduce&&y<900){ if(lap)lap.style.transform='translateY('+(y*-0.06)+'px)'; if(ph)ph.style.transform='translateY('+(y*-0.14)+'px)'; }
+ ticking=false;}
+addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});onScroll();
+if(!reduce&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.tile').forEach(function(t){
+ t.addEventListener('mousemove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) translateY(-4px)';});
+ t.addEventListener('mouseleave',function(){t.style.transform='';});});}
+})();
+</script>
 </body>
 </html>
