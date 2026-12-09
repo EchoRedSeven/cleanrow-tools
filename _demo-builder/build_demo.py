@@ -17,6 +17,7 @@ THEMES = {
 }
 
 ART = {
+ "truck": '<svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="248" rx="170" ry="14" fill="#000" opacity=".25"/><rect x="40" y="95" width="230" height="135" rx="14" fill="#fff"/><path d="M270 135 h55 l35 45 v50 h-90z" fill="#fff"/><path d="M282 145 h38 l25 33 h-63z" fill="#93c5fd"/><rect x="62" y="115" width="150" height="60" rx="6" fill="#1f2937"/><path d="M55 115 h170 l-12 -28 h-146z" fill="#f59e0b"/><g fill="#fde68a"><circle cx="90" cy="145" r="10"/><circle cx="130" cy="150" r="8"/><circle cx="170" cy="143" r="11"/></g><rect x="40" y="185" width="230" height="10" fill="#b91c1c"/><circle cx="100" cy="232" r="24" fill="#1f2937" stroke="#fff" stroke-width="7"/><circle cx="300" cy="232" r="24" fill="#1f2937" stroke="#fff" stroke-width="7"/></svg>',
  "outdoor": '<svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="300" cy="80" r="44" fill="#fde68a"/><path d="M0 210 Q100 150 200 200 T400 180 V300 H0Z" fill="#22c55e" opacity=".55"/><path d="M0 240 Q120 190 240 235 T400 220 V300 H0Z" fill="#16a34a"/><rect x="70" y="150" width="90" height="70" fill="#fff" opacity=".92"/><path d="M60 155 L115 115 L170 155Z" fill="#fef3c7"/><rect x="104" y="180" width="22" height="40" fill="#15803d"/><g fill="#14532d"><path d="M250 235 l12-60 12 60z"/><path d="M285 240 l15-80 15 80z"/><path d="M330 236 l10-50 10 50z"/></g></svg>',
  "food": '<svg viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="250" rx="150" ry="22" fill="#000" opacity=".18"/><path d="M110 130 h130 v70 a45 45 0 0 1-45 45 h-40 a45 45 0 0 1-45-45z" fill="#fff"/><path d="M240 150 h20 a25 25 0 0 1 0 50 h-22" fill="none" stroke="#fff" stroke-width="12"/><path d="M140 110 q-10-20 5-40 M175 110 q-10-25 5-50 M210 110 q-10-20 5-40" stroke="#fecaca" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="315" cy="230" rx="55" ry="26" fill="#f59e0b"/><path d="M280 222 q35-22 70 0" stroke="#b45309" stroke-width="5" fill="none"/></svg>',
  "beauty": '<svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="200" cy="150" r="110" fill="#fff" opacity=".12"/><circle cx="160" cy="205" r="26" fill="none" stroke="#fff" stroke-width="10"/><circle cx="240" cy="205" r="26" fill="none" stroke="#fff" stroke-width="10"/><path d="M175 185 L265 60 M225 185 L135 60" stroke="#fff" stroke-width="12" stroke-linecap="round"/><rect x="290" y="70" width="22" height="160" rx="6" fill="#e9d5ff"/><g stroke="#2a1638" stroke-width="4">' + "".join(f'<path d="M290 {85+i*14} h12"/>' for i in range(10)) + '</g></svg>',
@@ -38,6 +39,9 @@ def build(spec):
     why = "".join(f"<li>{e(w)}</li>" for w in spec.get("why", []))
     areas = e(spec.get("service_area", ""))
     call = f'<a class="btn" href="tel:{tel}">Call {e(phone)}</a>' if tel else ""
+    be = spec.get("book_email","")
+    if be:
+        call = (call or "") + f'<a class="btn" href="mailto:{e(be)}?subject=Booking%20inquiry">Book us for your event</a>'
     dirs = f'<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query={q}">Get directions</a>' if addr else ""
     if spec.get("example"):
         banner = f'Example design by <a href="../../">Lakeside Sites</a>. {e(name)} is a made-up business and the phone number is fictional.'
@@ -81,7 +85,7 @@ footer{{background:var(--b);color:#cfd3d6;padding:28px 0;font-size:.9rem}}
 <div class="demo">{banner}</div>
 <header><div class="in"><a class="logo" href="#"><svg viewBox="0 0 24 24"><path d="{t['icon']}"/></svg>{e(name)}</a>
 <nav><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Hours &amp; location</a></nav></div></header>
-<div class="hero"><div class="in herogrid"><div><h1>{e(spec.get("headline", name))}</h1><p>{e(spec.get("intro",""))}</p>{call}{dirs}</div><div class="art">{ART.get(spec.get("theme","pro"),ART["pro"])}</div></div></div>
+<div class="hero"><div class="in herogrid"><div><h1>{e(spec.get("headline", name))}</h1><p>{e(spec.get("intro",""))}</p>{call}{dirs}</div><div class="art">{ART.get(spec.get("art",spec.get("theme","pro")),ART["pro"])}</div></div></div>
 <section id="services"><div class="in"><h2>{e(spec.get("services_title","What we do"))}</h2><p class="sub">{e(spec.get("services_sub",""))}</p><div class="grid">{services}</div></div></section>
 <section id="about" class="alt"><div class="in two"><div><h2>About {e(name)}</h2><p>{e(spec.get("about",""))}</p></div>
 <div><h2 style="font-size:1.3rem">Why folks choose us</h2><ul class="why">{why}</ul></div></div></section>
